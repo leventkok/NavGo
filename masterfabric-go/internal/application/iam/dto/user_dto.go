@@ -52,3 +52,9 @@ type UpdateUserRequest struct {
 	LastName  string `json:"last_name"`
 	Status    string `json:"status"`
 }
+
+// ChangePasswordRequest is the input for changing the authenticated user's password.
+type ChangePasswordRequest struct {
+	CurrentPassword string `json:"current_password" validate:"required"`
+	NewPassword     string `json:"new_password" validate:"required,min=8"`
+}

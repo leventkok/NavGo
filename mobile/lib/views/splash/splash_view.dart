@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:navgo_mobile/core/extensions/core_extensions.dart';
 import 'package:navgo_mobile/core/themes/app_colors.dart';
 import 'package:navgo_mobile/core/widgets/primary_button.dart';
+import 'package:navgo_mobile/data/auth_token_store.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
 
@@ -43,13 +44,27 @@ class _SplashViewState extends State<SplashView> {
     super.dispose();
   }
 
-  void _goNext() {
+  void _goNext() async {
     if (_navigated || !mounted) return;
     _navigated = true;
-    final next = widget.session.onboardingComplete
-        ? '/plan'
-        : '/onboarding';
+    var signedIn = false;
+    try {
+      final token = await AuthTokenStore.readToken();
+      signedIn = token != null && token.isNotEmpty;
+    } catch (e) {
+      debugPrint('Splash auth read failed: $e');
+      signedIn = false;
+    }
+    final String next;
+    if (!signedIn) {
+      next = '/auth';
+    } else if (widget.session.onboardingComplete) {
+      next = '/plan';
+    } else {
+      next = '/onboarding';
+    }
     debugPrint('Splash → $next');
+    if (!mounted) return;
     try {
       GoRouter.of(context).go(next);
     } catch (e, st) {

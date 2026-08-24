@@ -40,7 +40,7 @@
     "enableBackButton": true
   },
   "apiConfiguration": {
-    "baseUrl": "http://localhost:8081",
+    "baseUrl": "https://navgo-api-hw7g.onrender.com",
     "timeoutSeconds": 180,
     "retryCount": 2,
     "enableLogging": true
@@ -53,7 +53,11 @@
   },
   "localizationConfiguration": {
     "defaultLocale": "tr",
-    "supportedLocales": ["tr", "en", "ru"],
+    "supportedLocales": [
+      "tr",
+      "en",
+      "ru"
+    ],
     "fallbackLocale": "en"
   },
   "storageConfiguration": {

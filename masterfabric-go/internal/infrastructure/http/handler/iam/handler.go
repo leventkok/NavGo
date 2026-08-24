@@ -17,24 +17,27 @@ import (
 
 // Handler provides IAM HTTP handlers.
 type Handler struct {
-	registerUC  *usecase.RegisterUseCase
-	loginUC     *usecase.LoginUseCase
-	assignRoleUC *usecase.AssignRoleUseCase
-	userRepo    iamRepo.UserRepository
+	registerUC       *usecase.RegisterUseCase
+	loginUC          *usecase.LoginUseCase
+	changePasswordUC *usecase.ChangePasswordUseCase
+	assignRoleUC     *usecase.AssignRoleUseCase
+	userRepo         iamRepo.UserRepository
 }
 
 // NewHandler creates a new IAM handler.
 func NewHandler(
 	registerUC *usecase.RegisterUseCase,
 	loginUC *usecase.LoginUseCase,
+	changePasswordUC *usecase.ChangePasswordUseCase,
 	assignRoleUC *usecase.AssignRoleUseCase,
 	userRepo iamRepo.UserRepository,
 ) *Handler {
 	return &Handler{
-		registerUC:  registerUC,
-		loginUC:     loginUC,
-		assignRoleUC: assignRoleUC,
-		userRepo:    userRepo,
+		registerUC:       registerUC,
+		loginUC:          loginUC,
+		changePasswordUC: changePasswordUC,
+		assignRoleUC:     assignRoleUC,
+		userRepo:         userRepo,
 	}
 }
 
@@ -110,6 +113,28 @@ func (h *Handler) GetMe(w http.ResponseWriter, r *http.Request) {
 		Status:    string(user.Status),
 		CreatedAt: user.CreatedAt,
 	})
+}
+
+// ChangePassword updates the authenticated user's password.
+func (h *Handler) ChangePassword(w http.ResponseWriter, r *http.Request) {
+	userID, ok := middleware.UserIDFromContext(r.Context())
+	if !ok {
+		response.JSON(w, http.StatusUnauthorized, map[string]string{"error": "not authenticated"})
+		return
+	}
+
+	var req dto.ChangePasswordRequest
+	if err := validator.DecodeAndValidate(r, &req); err != nil {
+		response.JSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+
+	if err := h.changePasswordUC.Execute(r.Context(), userID, req); err != nil {
+		response.Error(w, err)
+		return
+	}
+
+	response.NoContent(w)
 }
 
 // GetUser returns a user by ID.

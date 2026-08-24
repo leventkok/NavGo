@@ -35,9 +35,9 @@
   },
   "shell": {
     "tabPlan": "Plan",
-    "tabTrips": "Trips",
-    "tabExplore": "Explore",
-    "tabProfile": "Profile"
+    "tabTrips": "Geziler",
+    "tabExplore": "Keşfet",
+    "tabProfile": "Profil"
   },
   "onboarding": {
     "stepProgress": "{current}/{total}",
@@ -252,13 +252,30 @@
   "profile": {
     "title": "Profile",
     "noLocation": "Konum yok",
+    "sectionTravelProfile": "Seyahat profili",
+    "sectionAccount": "Hesap ayarları",
+    "sectionApp": "Uygulama ayarları",
     "labelLocation": "Konum",
     "labelTempo": "Tempo",
     "labelInterests": "İlgi",
     "labelGroup": "Grup",
     "labelTransport": "Taşıt",
     "labelLanguage": "Dil",
-    "resetOnboarding": "Onboarding’i sıfırla"
+    "labelEmail": "Email",
+    "changePassword": "Şifre değiştir",
+    "currentPassword": "Mevcut şifre",
+    "newPassword": "Yeni şifre",
+    "confirmPassword": "Şifreyi onayla",
+    "changePasswordCta": "Güncelle",
+    "passwordChanged": "Şifre güncellendi",
+    "passwordMismatch": "Şifreler eşleşmiyor",
+    "passwordWrong": "Mevcut şifre hatalı",
+    "passwordMin": "Şifre en az 8 karakter olmalı",
+    "noEmail": "—",
+    "logout": "Çıkış yap",
+    "logoutConfirmTitle": "Çıkış yapmak istiyor musunuz?",
+    "logoutConfirmYes": "Evet",
+    "logoutConfirmNo": "Hayır"
   },
   "explore": {
     "title": "Explore",
@@ -299,5 +316,29 @@
   "splash": {
     "tagline": "Gerçek yerlerle gün planı",
     "continueAction": "Devam"
+  },
+  "auth": {
+    "tabLogin": "Giriş",
+    "tabRegister": "Kayıt",
+    "loginSubtitle": "Hesabınla devam et — planlar hesabına bağlı kalır.",
+    "registerSubtitle": "Yeni hesap oluştur — email ve şifrenle girersin.",
+    "emailLabel": "Email",
+    "emailHint": "ornek@mail.com",
+    "passwordLabel": "Şifre",
+    "passwordHintRegister": "En az 8 karakter",
+    "firstNameLabel": "Ad",
+    "lastNameLabel": "Soyad",
+    "loginCta": "Giriş yap",
+    "registerCta": "Kayıt ol",
+    "errorEmail": "Geçerli bir email gir",
+    "errorPasswordMin": "Şifre en az 8 karakter olmalı",
+    "errorPasswordRequired": "Şifre gerekli",
+    "errorFirstName": "Ad gerekli",
+    "errorLastName": "Soyad gerekli",
+    "errorInvalidCredentials": "Email veya şifre hatalı",
+    "errorEmailTaken": "Bu email zaten kayıtlı — giriş yapmayı dene",
+    "errorValidation": "Bilgileri kontrol edip tekrar dene",
+    "errorConnection": "Sunucuya bağlanılamadı. Bağlantını kontrol et.",
+    "errorGeneric": "İşlem başarısız. Lütfen tekrar dene."
   }
 }

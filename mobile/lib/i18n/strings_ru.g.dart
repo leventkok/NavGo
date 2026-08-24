@@ -49,6 +49,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$explore$ru explore = _Translations$explore$ru._(_root);
 	@override late final _Translations$trips$ru trips = _Translations$trips$ru._(_root);
 	@override late final _Translations$splash$ru splash = _Translations$splash$ru._(_root);
+	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 }
 
 // Path: common
@@ -211,13 +212,30 @@ class _Translations$profile$ru extends Translations$profile$tr {
 	// Translations
 	@override String get title => 'Профиль';
 	@override String get noLocation => 'Нет местоположения';
+	@override String get sectionTravelProfile => 'Профиль путешественника';
+	@override String get sectionAccount => 'Настройки аккаунта';
+	@override String get sectionApp => 'Настройки приложения';
 	@override String get labelLocation => 'Местоположение';
 	@override String get labelTempo => 'Темп';
 	@override String get labelInterests => 'Интересы';
 	@override String get labelGroup => 'Группа';
 	@override String get labelTransport => 'Транспорт';
 	@override String get labelLanguage => 'Язык';
-	@override String get resetOnboarding => 'Сбросить онбординг';
+	@override String get labelEmail => 'Email';
+	@override String get changePassword => 'Изменить пароль';
+	@override String get currentPassword => 'Текущий пароль';
+	@override String get newPassword => 'Новый пароль';
+	@override String get confirmPassword => 'Подтвердите пароль';
+	@override String get changePasswordCta => 'Обновить';
+	@override String get passwordChanged => 'Пароль обновлён';
+	@override String get passwordMismatch => 'Пароли не совпадают';
+	@override String get passwordWrong => 'Неверный текущий пароль';
+	@override String get passwordMin => 'Пароль должен быть не короче 8 символов';
+	@override String get noEmail => '—';
+	@override String get logout => 'Выйти';
+	@override String get logoutConfirmTitle => 'Выйти из аккаунта?';
+	@override String get logoutConfirmYes => 'Да';
+	@override String get logoutConfirmNo => 'Нет';
 }
 
 // Path: explore
@@ -254,6 +272,37 @@ class _Translations$splash$ru extends Translations$splash$tr {
 	// Translations
 	@override String get tagline => 'Планы дня по реальным местам';
 	@override String get continueAction => 'Продолжить';
+}
+
+// Path: auth
+class _Translations$auth$ru extends Translations$auth$tr {
+	_Translations$auth$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get tabLogin => 'Вход';
+	@override String get tabRegister => 'Регистрация';
+	@override String get loginSubtitle => 'Войдите в аккаунт — планы останутся привязаны к вам.';
+	@override String get registerSubtitle => 'Создайте аккаунт — вход по email и паролю.';
+	@override String get emailLabel => 'Email';
+	@override String get emailHint => 'you@email.com';
+	@override String get passwordLabel => 'Пароль';
+	@override String get passwordHintRegister => 'Не менее 8 символов';
+	@override String get firstNameLabel => 'Имя';
+	@override String get lastNameLabel => 'Фамилия';
+	@override String get loginCta => 'Войти';
+	@override String get registerCta => 'Зарегистрироваться';
+	@override String get errorEmail => 'Введите корректный email';
+	@override String get errorPasswordMin => 'Пароль должен быть не короче 8 символов';
+	@override String get errorPasswordRequired => 'Пароль обязателен';
+	@override String get errorFirstName => 'Имя обязательно';
+	@override String get errorLastName => 'Фамилия обязательна';
+	@override String get errorInvalidCredentials => 'Неверный email или пароль';
+	@override String get errorEmailTaken => 'Этот email уже зарегистрирован — попробуйте войти';
+	@override String get errorValidation => 'Проверьте данные и попробуйте снова';
+	@override String get errorConnection => 'Не удалось связаться с сервером. Проверьте соединение.';
+	@override String get errorGeneric => 'Что-то пошло не так. Попробуйте ещё раз.';
 }
 
 // Path: common.tempo
@@ -888,13 +937,30 @@ extension on TranslationsRu {
 			'location.manualEntry.fallback' => 'Не удалось определить местоположение. Введите город или район.',
 			'profile.title' => 'Профиль',
 			'profile.noLocation' => 'Нет местоположения',
+			'profile.sectionTravelProfile' => 'Профиль путешественника',
+			'profile.sectionAccount' => 'Настройки аккаунта',
+			'profile.sectionApp' => 'Настройки приложения',
 			'profile.labelLocation' => 'Местоположение',
 			'profile.labelTempo' => 'Темп',
 			'profile.labelInterests' => 'Интересы',
 			'profile.labelGroup' => 'Группа',
 			'profile.labelTransport' => 'Транспорт',
 			'profile.labelLanguage' => 'Язык',
-			'profile.resetOnboarding' => 'Сбросить онбординг',
+			'profile.labelEmail' => 'Email',
+			'profile.changePassword' => 'Изменить пароль',
+			'profile.currentPassword' => 'Текущий пароль',
+			'profile.newPassword' => 'Новый пароль',
+			'profile.confirmPassword' => 'Подтвердите пароль',
+			'profile.changePasswordCta' => 'Обновить',
+			'profile.passwordChanged' => 'Пароль обновлён',
+			'profile.passwordMismatch' => 'Пароли не совпадают',
+			'profile.passwordWrong' => 'Неверный текущий пароль',
+			'profile.passwordMin' => 'Пароль должен быть не короче 8 символов',
+			'profile.noEmail' => '—',
+			'profile.logout' => 'Выйти',
+			'profile.logoutConfirmTitle' => 'Выйти из аккаунта?',
+			'profile.logoutConfirmYes' => 'Да',
+			'profile.logoutConfirmNo' => 'Нет',
 			'explore.title' => 'Обзор',
 			'explore.subtitle' => 'Идеи для любого города или региона. Пункт назначения выберите во вкладке «План».',
 			'explore.destinations.istanbul.name' => 'Стамбул',
@@ -915,6 +981,28 @@ extension on TranslationsRu {
 			'trips.emptyBody' => 'Создайте день во вкладке «План» — он появится здесь.',
 			'splash.tagline' => 'Планы дня по реальным местам',
 			'splash.continueAction' => 'Продолжить',
+			'auth.tabLogin' => 'Вход',
+			'auth.tabRegister' => 'Регистрация',
+			'auth.loginSubtitle' => 'Войдите в аккаунт — планы останутся привязаны к вам.',
+			'auth.registerSubtitle' => 'Создайте аккаунт — вход по email и паролю.',
+			'auth.emailLabel' => 'Email',
+			'auth.emailHint' => 'you@email.com',
+			'auth.passwordLabel' => 'Пароль',
+			'auth.passwordHintRegister' => 'Не менее 8 символов',
+			'auth.firstNameLabel' => 'Имя',
+			'auth.lastNameLabel' => 'Фамилия',
+			'auth.loginCta' => 'Войти',
+			'auth.registerCta' => 'Зарегистрироваться',
+			'auth.errorEmail' => 'Введите корректный email',
+			'auth.errorPasswordMin' => 'Пароль должен быть не короче 8 символов',
+			'auth.errorPasswordRequired' => 'Пароль обязателен',
+			'auth.errorFirstName' => 'Имя обязательно',
+			'auth.errorLastName' => 'Фамилия обязательна',
+			'auth.errorInvalidCredentials' => 'Неверный email или пароль',
+			'auth.errorEmailTaken' => 'Этот email уже зарегистрирован — попробуйте войти',
+			'auth.errorValidation' => 'Проверьте данные и попробуйте снова',
+			'auth.errorConnection' => 'Не удалось связаться с сервером. Проверьте соединение.',
+			'auth.errorGeneric' => 'Что-то пошло не так. Попробуйте ещё раз.',
 			_ => null,
 		};
 	}

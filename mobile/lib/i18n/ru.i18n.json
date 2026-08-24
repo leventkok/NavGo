@@ -252,13 +252,30 @@
   "profile": {
     "title": "Профиль",
     "noLocation": "Нет местоположения",
+    "sectionTravelProfile": "Профиль путешественника",
+    "sectionAccount": "Настройки аккаунта",
+    "sectionApp": "Настройки приложения",
     "labelLocation": "Местоположение",
     "labelTempo": "Темп",
     "labelInterests": "Интересы",
     "labelGroup": "Группа",
     "labelTransport": "Транспорт",
     "labelLanguage": "Язык",
-    "resetOnboarding": "Сбросить онбординг"
+    "labelEmail": "Email",
+    "changePassword": "Изменить пароль",
+    "currentPassword": "Текущий пароль",
+    "newPassword": "Новый пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "changePasswordCta": "Обновить",
+    "passwordChanged": "Пароль обновлён",
+    "passwordMismatch": "Пароли не совпадают",
+    "passwordWrong": "Неверный текущий пароль",
+    "passwordMin": "Пароль должен быть не короче 8 символов",
+    "noEmail": "—",
+    "logout": "Выйти",
+    "logoutConfirmTitle": "Выйти из аккаунта?",
+    "logoutConfirmYes": "Да",
+    "logoutConfirmNo": "Нет"
   },
   "explore": {
     "title": "Обзор",
@@ -299,5 +316,29 @@
   "splash": {
     "tagline": "Планы дня по реальным местам",
     "continueAction": "Продолжить"
+  },
+  "auth": {
+    "tabLogin": "Вход",
+    "tabRegister": "Регистрация",
+    "loginSubtitle": "Войдите в аккаунт — планы останутся привязаны к вам.",
+    "registerSubtitle": "Создайте аккаунт — вход по email и паролю.",
+    "emailLabel": "Email",
+    "emailHint": "you@email.com",
+    "passwordLabel": "Пароль",
+    "passwordHintRegister": "Не менее 8 символов",
+    "firstNameLabel": "Имя",
+    "lastNameLabel": "Фамилия",
+    "loginCta": "Войти",
+    "registerCta": "Зарегистрироваться",
+    "errorEmail": "Введите корректный email",
+    "errorPasswordMin": "Пароль должен быть не короче 8 символов",
+    "errorPasswordRequired": "Пароль обязателен",
+    "errorFirstName": "Имя обязательно",
+    "errorLastName": "Фамилия обязательна",
+    "errorInvalidCredentials": "Неверный email или пароль",
+    "errorEmailTaken": "Этот email уже зарегистрирован — попробуйте войти",
+    "errorValidation": "Проверьте данные и попробуйте снова",
+    "errorConnection": "Не удалось связаться с сервером. Проверьте соединение.",
+    "errorGeneric": "Что-то пошло не так. Попробуйте ещё раз."
   }
 }

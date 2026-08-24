@@ -271,6 +271,7 @@ func buildDependencies(
 	// --- Use cases (with event bus for domain event publishing) ---
 	registerUC := iamUC.NewRegisterUseCase(userRepo, jwtService, eventBus, handshakeRepo)
 	loginUC := iamUC.NewLoginUseCase(userRepo, jwtService, handshakeRepo)
+	changePasswordUC := iamUC.NewChangePasswordUseCase(userRepo, jwtService)
 	assignRoleUC := iamUC.NewAssignRoleUseCase(roleRepo, rbacService, eventBus)
 	createOrgUC := tenantUC.NewCreateOrgUseCase(orgRepo, eventBus)
 	createWorkspaceUC := tenantUC.NewCreateWorkspaceUseCase(workspaceRepo, orgRepo, eventBus)
@@ -301,7 +302,7 @@ func buildDependencies(
 	})
 
 	// --- Handlers ---
-	deps.IAMHandler = iamHandler.NewHandler(registerUC, loginUC, assignRoleUC, userRepo)
+	deps.IAMHandler = iamHandler.NewHandler(registerUC, loginUC, changePasswordUC, assignRoleUC, userRepo)
 	handshakeUC := securityUC.NewHandshakeUseCase(handshakeRepo, jwtService)
 	bindUC := securityUC.NewBindUseCase(handshakeRepo, jwtService)
 	ingestScanUC := securityUC.NewIngestScanUseCase(scanRepo)

@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
+import 'package:navgo_mobile/data/auth_token_store.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
+import 'package:navgo_mobile/views/auth/auth_view.dart';
 import 'package:navgo_mobile/views/explore/explore_view.dart';
 import 'package:navgo_mobile/views/onboarding/onboarding_view.dart';
 import 'package:navgo_mobile/views/plan/plan_view.dart';
@@ -12,6 +14,7 @@ import 'package:navgo_mobile/widgets/navgo_shell.dart';
 
 class NavGoRoutes {
   static const splash = '/';
+  static const auth = '/auth';
   static const onboarding = '/onboarding';
   static const plan = '/plan';
   static const trips = '/trips';
@@ -21,19 +24,32 @@ class NavGoRoutes {
   static GoRouter createRouter(SessionRepository session) {
     return GoRouter(
       initialLocation: splash,
-      redirect: (context, state) {
+      redirect: (context, state) async {
         final loc = state.matchedLocation;
         if (loc == splash) return null;
 
-        final done = session.onboardingComplete;
-        if (!done && loc != onboarding) return onboarding;
-        if (done && loc == onboarding) return plan;
+        final token = await AuthTokenStore.readToken();
+        final signedIn = token != null && token.isNotEmpty;
+        final onboardingDone = session.onboardingComplete;
+
+        if (!signedIn) {
+          return loc == auth ? null : auth;
+        }
+        if (loc == auth) {
+          return onboardingDone ? plan : onboarding;
+        }
+        if (!onboardingDone && loc != onboarding) return onboarding;
+        if (onboardingDone && loc == onboarding) return plan;
         return null;
       },
       routes: [
         GoRoute(
           path: splash,
           builder: (context, state) => SplashView(session: session),
+        ),
+        GoRoute(
+          path: auth,
+          builder: (context, state) => AuthView(session: session),
         ),
         GoRoute(
           path: onboarding,

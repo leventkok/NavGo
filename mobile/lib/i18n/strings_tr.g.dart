@@ -50,6 +50,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$explore$tr explore = Translations$explore$tr.internal(_root);
 	late final Translations$trips$tr trips = Translations$trips$tr.internal(_root);
 	late final Translations$splash$tr splash = Translations$splash$tr.internal(_root);
+	late final Translations$auth$tr auth = Translations$auth$tr.internal(_root);
 }
 
 // Path: common
@@ -101,14 +102,14 @@ class Translations$shell$tr {
 	/// tr: 'Plan'
 	String get tabPlan => 'Plan';
 
-	/// tr: 'Trips'
-	String get tabTrips => 'Trips';
+	/// tr: 'Geziler'
+	String get tabTrips => 'Geziler';
 
-	/// tr: 'Explore'
-	String get tabExplore => 'Explore';
+	/// tr: 'Keşfet'
+	String get tabExplore => 'Keşfet';
 
-	/// tr: 'Profile'
-	String get tabProfile => 'Profile';
+	/// tr: 'Profil'
+	String get tabProfile => 'Profil';
 }
 
 // Path: onboarding
@@ -383,6 +384,15 @@ class Translations$profile$tr {
 	/// tr: 'Konum yok'
 	String get noLocation => 'Konum yok';
 
+	/// tr: 'Seyahat profili'
+	String get sectionTravelProfile => 'Seyahat profili';
+
+	/// tr: 'Hesap ayarları'
+	String get sectionAccount => 'Hesap ayarları';
+
+	/// tr: 'Uygulama ayarları'
+	String get sectionApp => 'Uygulama ayarları';
+
 	/// tr: 'Konum'
 	String get labelLocation => 'Konum';
 
@@ -401,8 +411,50 @@ class Translations$profile$tr {
 	/// tr: 'Dil'
 	String get labelLanguage => 'Dil';
 
-	/// tr: 'Onboarding’i sıfırla'
-	String get resetOnboarding => 'Onboarding’i sıfırla';
+	/// tr: 'Email'
+	String get labelEmail => 'Email';
+
+	/// tr: 'Şifre değiştir'
+	String get changePassword => 'Şifre değiştir';
+
+	/// tr: 'Mevcut şifre'
+	String get currentPassword => 'Mevcut şifre';
+
+	/// tr: 'Yeni şifre'
+	String get newPassword => 'Yeni şifre';
+
+	/// tr: 'Şifreyi onayla'
+	String get confirmPassword => 'Şifreyi onayla';
+
+	/// tr: 'Güncelle'
+	String get changePasswordCta => 'Güncelle';
+
+	/// tr: 'Şifre güncellendi'
+	String get passwordChanged => 'Şifre güncellendi';
+
+	/// tr: 'Şifreler eşleşmiyor'
+	String get passwordMismatch => 'Şifreler eşleşmiyor';
+
+	/// tr: 'Mevcut şifre hatalı'
+	String get passwordWrong => 'Mevcut şifre hatalı';
+
+	/// tr: 'Şifre en az 8 karakter olmalı'
+	String get passwordMin => 'Şifre en az 8 karakter olmalı';
+
+	/// tr: '—'
+	String get noEmail => '—';
+
+	/// tr: 'Çıkış yap'
+	String get logout => 'Çıkış yap';
+
+	/// tr: 'Çıkış yapmak istiyor musunuz?'
+	String get logoutConfirmTitle => 'Çıkış yapmak istiyor musunuz?';
+
+	/// tr: 'Evet'
+	String get logoutConfirmYes => 'Evet';
+
+	/// tr: 'Hayır'
+	String get logoutConfirmNo => 'Hayır';
 }
 
 // Path: explore
@@ -456,6 +508,81 @@ class Translations$splash$tr {
 
 	/// tr: 'Devam'
 	String get continueAction => 'Devam';
+}
+
+// Path: auth
+class Translations$auth$tr {
+	Translations$auth$tr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// tr: 'Giriş'
+	String get tabLogin => 'Giriş';
+
+	/// tr: 'Kayıt'
+	String get tabRegister => 'Kayıt';
+
+	/// tr: 'Hesabınla devam et — planlar hesabına bağlı kalır.'
+	String get loginSubtitle => 'Hesabınla devam et — planlar hesabına bağlı kalır.';
+
+	/// tr: 'Yeni hesap oluştur — email ve şifrenle girersin.'
+	String get registerSubtitle => 'Yeni hesap oluştur — email ve şifrenle girersin.';
+
+	/// tr: 'Email'
+	String get emailLabel => 'Email';
+
+	/// tr: 'ornek@mail.com'
+	String get emailHint => 'ornek@mail.com';
+
+	/// tr: 'Şifre'
+	String get passwordLabel => 'Şifre';
+
+	/// tr: 'En az 8 karakter'
+	String get passwordHintRegister => 'En az 8 karakter';
+
+	/// tr: 'Ad'
+	String get firstNameLabel => 'Ad';
+
+	/// tr: 'Soyad'
+	String get lastNameLabel => 'Soyad';
+
+	/// tr: 'Giriş yap'
+	String get loginCta => 'Giriş yap';
+
+	/// tr: 'Kayıt ol'
+	String get registerCta => 'Kayıt ol';
+
+	/// tr: 'Geçerli bir email gir'
+	String get errorEmail => 'Geçerli bir email gir';
+
+	/// tr: 'Şifre en az 8 karakter olmalı'
+	String get errorPasswordMin => 'Şifre en az 8 karakter olmalı';
+
+	/// tr: 'Şifre gerekli'
+	String get errorPasswordRequired => 'Şifre gerekli';
+
+	/// tr: 'Ad gerekli'
+	String get errorFirstName => 'Ad gerekli';
+
+	/// tr: 'Soyad gerekli'
+	String get errorLastName => 'Soyad gerekli';
+
+	/// tr: 'Email veya şifre hatalı'
+	String get errorInvalidCredentials => 'Email veya şifre hatalı';
+
+	/// tr: 'Bu email zaten kayıtlı — giriş yapmayı dene'
+	String get errorEmailTaken => 'Bu email zaten kayıtlı — giriş yapmayı dene';
+
+	/// tr: 'Bilgileri kontrol edip tekrar dene'
+	String get errorValidation => 'Bilgileri kontrol edip tekrar dene';
+
+	/// tr: 'Sunucuya bağlanılamadı. Bağlantını kontrol et.'
+	String get errorConnection => 'Sunucuya bağlanılamadı. Bağlantını kontrol et.';
+
+	/// tr: 'İşlem başarısız. Lütfen tekrar dene.'
+	String get errorGeneric => 'İşlem başarısız. Lütfen tekrar dene.';
 }
 
 // Path: common.tempo
@@ -1162,9 +1289,9 @@ extension on Translations {
 			'common.interest.art' => 'Sanat',
 			'common.interest.shopping' => 'Alışveriş',
 			'shell.tabPlan' => 'Plan',
-			'shell.tabTrips' => 'Trips',
-			'shell.tabExplore' => 'Explore',
-			'shell.tabProfile' => 'Profile',
+			'shell.tabTrips' => 'Geziler',
+			'shell.tabExplore' => 'Keşfet',
+			'shell.tabProfile' => 'Profil',
 			'onboarding.stepProgress' => ({required Object current, required Object total}) => '${current}/${total}',
 			'onboarding.continueAction' => 'Devam',
 			'onboarding.enterApp' => 'NavGo’ya gir',
@@ -1323,13 +1450,30 @@ extension on Translations {
 			'location.manualEntry.fallback' => 'Konum çözülemedi. Şehir veya ilçe yazarak devam edebilirsin.',
 			'profile.title' => 'Profile',
 			'profile.noLocation' => 'Konum yok',
+			'profile.sectionTravelProfile' => 'Seyahat profili',
+			'profile.sectionAccount' => 'Hesap ayarları',
+			'profile.sectionApp' => 'Uygulama ayarları',
 			'profile.labelLocation' => 'Konum',
 			'profile.labelTempo' => 'Tempo',
 			'profile.labelInterests' => 'İlgi',
 			'profile.labelGroup' => 'Grup',
 			'profile.labelTransport' => 'Taşıt',
 			'profile.labelLanguage' => 'Dil',
-			'profile.resetOnboarding' => 'Onboarding’i sıfırla',
+			'profile.labelEmail' => 'Email',
+			'profile.changePassword' => 'Şifre değiştir',
+			'profile.currentPassword' => 'Mevcut şifre',
+			'profile.newPassword' => 'Yeni şifre',
+			'profile.confirmPassword' => 'Şifreyi onayla',
+			'profile.changePasswordCta' => 'Güncelle',
+			'profile.passwordChanged' => 'Şifre güncellendi',
+			'profile.passwordMismatch' => 'Şifreler eşleşmiyor',
+			'profile.passwordWrong' => 'Mevcut şifre hatalı',
+			'profile.passwordMin' => 'Şifre en az 8 karakter olmalı',
+			'profile.noEmail' => '—',
+			'profile.logout' => 'Çıkış yap',
+			'profile.logoutConfirmTitle' => 'Çıkış yapmak istiyor musunuz?',
+			'profile.logoutConfirmYes' => 'Evet',
+			'profile.logoutConfirmNo' => 'Hayır',
 			'explore.title' => 'Explore',
 			'explore.subtitle' => 'Herhangi bir şehir veya bölge için fikirler. Plan sekmesinde destinasyonunu seç.',
 			'explore.destinations.istanbul.name' => 'İstanbul',
@@ -1350,6 +1494,28 @@ extension on Translations {
 			'trips.emptyBody' => 'Plan sekmesinden bir gün oluştur, sonra burada görünecek.',
 			'splash.tagline' => 'Gerçek yerlerle gün planı',
 			'splash.continueAction' => 'Devam',
+			'auth.tabLogin' => 'Giriş',
+			'auth.tabRegister' => 'Kayıt',
+			'auth.loginSubtitle' => 'Hesabınla devam et — planlar hesabına bağlı kalır.',
+			'auth.registerSubtitle' => 'Yeni hesap oluştur — email ve şifrenle girersin.',
+			'auth.emailLabel' => 'Email',
+			'auth.emailHint' => 'ornek@mail.com',
+			'auth.passwordLabel' => 'Şifre',
+			'auth.passwordHintRegister' => 'En az 8 karakter',
+			'auth.firstNameLabel' => 'Ad',
+			'auth.lastNameLabel' => 'Soyad',
+			'auth.loginCta' => 'Giriş yap',
+			'auth.registerCta' => 'Kayıt ol',
+			'auth.errorEmail' => 'Geçerli bir email gir',
+			'auth.errorPasswordMin' => 'Şifre en az 8 karakter olmalı',
+			'auth.errorPasswordRequired' => 'Şifre gerekli',
+			'auth.errorFirstName' => 'Ad gerekli',
+			'auth.errorLastName' => 'Soyad gerekli',
+			'auth.errorInvalidCredentials' => 'Email veya şifre hatalı',
+			'auth.errorEmailTaken' => 'Bu email zaten kayıtlı — giriş yapmayı dene',
+			'auth.errorValidation' => 'Bilgileri kontrol edip tekrar dene',
+			'auth.errorConnection' => 'Sunucuya bağlanılamadı. Bağlantını kontrol et.',
+			'auth.errorGeneric' => 'İşlem başarısız. Lütfen tekrar dene.',
 			_ => null,
 		};
 	}
