@@ -267,6 +267,8 @@ class _Translations$trips$ru extends Translations$trips$tr {
 	@override String get privateHint => 'Видите только вы.';
 	@override String get publicBadge => 'Публичный';
 	@override String get privateBadge => 'Приватный';
+	@override String get communityBadge => 'Сообщество';
+	@override String get readOnlyHint => 'Этот маршрут опубликован в сообществе. Вы можете по нему пройти; править может только владелец.';
 	@override String get likes => 'Лайки';
 	@override String get comments => 'Комментарии';
 	@override String get commentHint => 'Написать комментарий…';
@@ -278,6 +280,24 @@ class _Translations$trips$ru extends Translations$trips$tr {
 	@override String get saved => 'Сохранено в Поездки';
 	@override String get favorite => 'В избранное';
 	@override String get unfavorite => 'Убрать из избранного';
+	@override String get createTitle => 'Новый маршрут';
+	@override String get searchPlaces => 'Поиск мест…';
+	@override String get bestMatch => 'Лучшее совпадение';
+	@override String get suggestedPlaces => 'Предложенные места';
+	@override String get addStop => '+ Добавить';
+	@override String get stopsHint => 'Перетащите для порядка или смахните влево для удаления. Нажмите на карту, чтобы поставить пин-остановку.';
+	@override String get addNewStop => 'Добавить остановку';
+	@override String get saveRoute => 'Сохранить маршрут';
+	@override String get minStops => 'Добавьте хотя бы 1 остановку';
+	@override String get alreadyAdded => 'Остановка уже добавлена';
+	@override String get titleHint => 'Название маршрута';
+	@override String get titleRequired => 'Название маршрута обязательно';
+	@override String get deleteStop => 'Удалить';
+	@override String get nearbyPlaces => 'Рядом';
+	@override String get mapPickLoading => 'Добавляем точку…';
+	@override String get mapPinFailed => 'Рядом с этой точкой место не найдено';
+	@override String get myLocation => 'Моё местоположение';
+	@override String get locateFailed => 'Не удалось получить местоположение';
 }
 
 // Path: explore
@@ -938,6 +958,8 @@ extension on TranslationsRu {
 			'trips.privateHint' => 'Видите только вы.',
 			'trips.publicBadge' => 'Публичный',
 			'trips.privateBadge' => 'Приватный',
+			'trips.communityBadge' => 'Сообщество',
+			'trips.readOnlyHint' => 'Этот маршрут опубликован в сообществе. Вы можете по нему пройти; править может только владелец.',
 			'trips.likes' => 'Лайки',
 			'trips.comments' => 'Комментарии',
 			'trips.commentHint' => 'Написать комментарий…',
@@ -949,6 +971,24 @@ extension on TranslationsRu {
 			'trips.saved' => 'Сохранено в Поездки',
 			'trips.favorite' => 'В избранное',
 			'trips.unfavorite' => 'Убрать из избранного',
+			'trips.createTitle' => 'Новый маршрут',
+			'trips.searchPlaces' => 'Поиск мест…',
+			'trips.bestMatch' => 'Лучшее совпадение',
+			'trips.suggestedPlaces' => 'Предложенные места',
+			'trips.addStop' => '+ Добавить',
+			'trips.stopsHint' => 'Перетащите для порядка или смахните влево для удаления. Нажмите на карту, чтобы поставить пин-остановку.',
+			'trips.addNewStop' => 'Добавить остановку',
+			'trips.saveRoute' => 'Сохранить маршрут',
+			'trips.minStops' => 'Добавьте хотя бы 1 остановку',
+			'trips.alreadyAdded' => 'Остановка уже добавлена',
+			'trips.titleHint' => 'Название маршрута',
+			'trips.titleRequired' => 'Название маршрута обязательно',
+			'trips.deleteStop' => 'Удалить',
+			'trips.nearbyPlaces' => 'Рядом',
+			'trips.mapPickLoading' => 'Добавляем точку…',
+			'trips.mapPinFailed' => 'Рядом с этой точкой место не найдено',
+			'trips.myLocation' => 'Моё местоположение',
+			'trips.locateFailed' => 'Не удалось получить местоположение',
 			'explore.title' => 'Обзор',
 			'explore.subtitle' => 'Маршруты сообщества.',
 			'explore.empty' => 'В этом режиме пока нет маршрутов.',

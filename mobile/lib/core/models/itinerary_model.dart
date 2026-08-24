@@ -21,6 +21,7 @@ class ItineraryModel {
     this.commentCount = 0,
     this.favoritedByMe = false,
     this.likedByMe = false,
+    this.ownedByMe = false,
     this.centroidLat,
     this.centroidLng,
     this.createdAt,
@@ -46,6 +47,7 @@ class ItineraryModel {
   final int commentCount;
   final bool favoritedByMe;
   final bool likedByMe;
+  final bool ownedByMe;
   final double? centroidLat;
   final double? centroidLng;
   final DateTime? createdAt;
@@ -80,11 +82,57 @@ class ItineraryModel {
       commentCount: (json['comment_count'] as num?)?.toInt() ?? 0,
       favoritedByMe: json['favorited_by_me'] as bool? ?? false,
       likedByMe: json['liked_by_me'] as bool? ?? false,
+      ownedByMe: json['owned_by_me'] as bool? ?? false,
       centroidLat: (json['centroid_lat'] as num?)?.toDouble(),
       centroidLng: (json['centroid_lng'] as num?)?.toDouble(),
       createdAt: DateTime.tryParse('${json['created_at'] ?? ''}'),
       updatedAt: DateTime.tryParse('${json['updated_at'] ?? ''}'),
       publishedAt: DateTime.tryParse('${json['published_at'] ?? ''}'),
+    );
+  }
+
+  ItineraryModel copyWith({
+    String? title,
+    String? prompt,
+    String? area,
+    String? visibility,
+    String? shareSlug,
+    List<PlaceModel>? stops,
+    int? likeCount,
+    int? commentCount,
+    bool? favoritedByMe,
+    bool? likedByMe,
+    bool? ownedByMe,
+    String? overviewPolyline,
+    String? googleMapsUrl,
+    int? distanceMeters,
+    int? durationSeconds,
+  }) {
+    return ItineraryModel(
+      id: id,
+      userId: userId,
+      title: title ?? this.title,
+      prompt: prompt ?? this.prompt,
+      area: area ?? this.area,
+      locale: locale,
+      durationLabel: durationLabel,
+      stops: stops ?? this.stops,
+      overviewPolyline: overviewPolyline ?? this.overviewPolyline,
+      googleMapsUrl: googleMapsUrl ?? this.googleMapsUrl,
+      distanceMeters: distanceMeters ?? this.distanceMeters,
+      durationSeconds: durationSeconds ?? this.durationSeconds,
+      visibility: visibility ?? this.visibility,
+      shareSlug: shareSlug ?? this.shareSlug,
+      likeCount: likeCount ?? this.likeCount,
+      commentCount: commentCount ?? this.commentCount,
+      favoritedByMe: favoritedByMe ?? this.favoritedByMe,
+      likedByMe: likedByMe ?? this.likedByMe,
+      ownedByMe: ownedByMe ?? this.ownedByMe,
+      centroidLat: centroidLat,
+      centroidLng: centroidLng,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      publishedAt: publishedAt,
     );
   }
 

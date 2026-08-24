@@ -53,6 +53,7 @@ type Itinerary struct {
 	// Viewer flags (not persisted on itinerary row).
 	FavoritedByMe bool `json:"favorited_by_me,omitempty"`
 	LikedByMe     bool `json:"liked_by_me,omitempty"`
+	OwnedByMe     bool `json:"owned_by_me,omitempty"`
 }
 
 // Favorite links a user to an itinerary library entry.

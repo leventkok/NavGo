@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:navgo_mobile/core/models/itinerary_model.dart';
 import 'package:navgo_mobile/core/themes/app_colors.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
 
@@ -112,6 +113,34 @@ SuggestionStyle suggestionStyleFor(String iconKey) {
       accent: AppColors.primary,
     ),
   };
+}
+
+/// Map a saved itinerary into the same visual card language as mood suggestions.
+PlanSuggestion suggestionFromItinerary(ItineraryModel it) {
+  const keys = [
+    'modern',
+    'historic',
+    'coffee',
+    'museum',
+    'parks',
+    'bazaar',
+    'viewpoints',
+    'waterfront',
+  ];
+  final iconKey = keys[it.id.hashCode.abs() % keys.length];
+  final style = suggestionStyleFor(iconKey);
+  final subtitle = it.area.isNotEmpty
+      ? it.area
+      : (it.stops.isNotEmpty ? it.stops.first.displayName : it.prompt);
+  return PlanSuggestion(
+    title: it.title,
+    subtitle: subtitle.isEmpty ? it.title : subtitle,
+    query: it.prompt.isEmpty ? it.title : it.prompt,
+    icon: style.icon,
+    accent: style.accent,
+    iconKey: iconKey,
+    area: it.area,
+  );
 }
 
 /// Generic mood cards for the "where to go" start sheet — prefer LLM on home.

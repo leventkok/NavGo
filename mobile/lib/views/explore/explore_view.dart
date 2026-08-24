@@ -4,8 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:navgo_mobile/app/routes.dart';
 import 'package:navgo_mobile/core/extensions/core_extensions.dart';
 import 'package:navgo_mobile/core/models/itinerary_model.dart';
-import 'package:navgo_mobile/core/themes/app_colors.dart';
+import 'package:navgo_mobile/core/widgets/itinerary_feed_card.dart';
 import 'package:navgo_mobile/data/itinerary_service.dart';
+import 'package:navgo_mobile/data/library_refresh.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
 
@@ -26,6 +27,7 @@ class _ExploreViewState extends State<ExploreView> {
   String? _error;
   double? _lat;
   double? _lng;
+  final _busyIds = <String>{};
 
   @override
   void initState() {
@@ -53,9 +55,6 @@ class _ExploreViewState extends State<ExploreView> {
         mode: _mode,
         lat: _lat,
         lng: _lng,
-        interests: widget.session.interests,
-        tempo: widget.session.tempo,
-        groupType: widget.session.groupType,
       );
       if (!mounted) return;
       setState(() {
@@ -68,6 +67,50 @@ class _ExploreViewState extends State<ExploreView> {
         _error = e.toString();
         _loading = false;
       });
+    }
+  }
+
+  void _replaceItem(ItineraryModel next) {
+    setState(() {
+      _items = [
+        for (final it in _items)
+          if (it.id == next.id) next else it,
+      ];
+    });
+  }
+
+  Future<void> _toggleLike(ItineraryModel it) async {
+    if (_busyIds.contains(it.id)) return;
+    setState(() => _busyIds.add(it.id));
+    final nextLiked = !it.likedByMe;
+    _replaceItem(
+      it.copyWith(
+        likedByMe: nextLiked,
+        likeCount: it.likeCount + (nextLiked ? 1 : -1),
+      ),
+    );
+    try {
+      await _svc.setLiked(it.id, liked: nextLiked);
+      LibraryRefresh.bump();
+    } catch (_) {
+      _replaceItem(it);
+    } finally {
+      if (mounted) setState(() => _busyIds.remove(it.id));
+    }
+  }
+
+  Future<void> _toggleFavorite(ItineraryModel it) async {
+    if (_busyIds.contains(it.id)) return;
+    setState(() => _busyIds.add(it.id));
+    final nextFav = !it.favoritedByMe;
+    _replaceItem(it.copyWith(favoritedByMe: nextFav));
+    try {
+      await _svc.setFavorite(it.id, favorited: nextFav);
+      LibraryRefresh.bump();
+    } catch (_) {
+      _replaceItem(it);
+    } finally {
+      if (mounted) setState(() => _busyIds.remove(it.id));
     }
   }
 
@@ -139,49 +182,27 @@ class _ExploreViewState extends State<ExploreView> {
                           : RefreshIndicator(
                               onRefresh: _load,
                               child: ListView.separated(
-                                padding: context.paddingNormal,
+                                padding: EdgeInsets.fromLTRB(
+                                  0,
+                                  4,
+                                  0,
+                                  context.paddingNormal.bottom + 16,
+                                ),
                                 itemCount: _items.length,
                                 separatorBuilder: (context, index) =>
-                                    const SizedBox(height: 12),
+                                    const SizedBox(height: 18),
                                 itemBuilder: (context, i) {
                                   final it = _items[i];
-                                  return InkWell(
-                                    borderRadius: BorderRadius.circular(16),
-                                    onTap: () => context.push(
+                                  return ItineraryFeedCard(
+                                    itinerary: it,
+                                    onOpen: () => context.push(
                                       '${NavGoRoutes.trips}/detail/${it.id}',
                                     ),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(16),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.surface,
-                                        borderRadius: BorderRadius.circular(16),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            it.title,
-                                            style: context.textTheme.titleMedium,
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            it.area.isEmpty
-                                                ? t.trips.noArea
-                                                : it.area,
-                                            style: context.textTheme.bodyMedium
-                                                ?.copyWith(
-                                              color: AppColors.primary,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 8),
-                                          Text(
-                                            '${it.likeCount} ${t.explore.likes} · ${it.commentCount} ${t.explore.comments}',
-                                            style: context.textTheme.bodySmall,
-                                          ),
-                                        ],
-                                      ),
+                                    onLike: () => _toggleLike(it),
+                                    onComment: () => context.push(
+                                      '${NavGoRoutes.trips}/detail/${it.id}',
                                     ),
+                                    onFavorite: () => _toggleFavorite(it),
                                   );
                                 },
                               ),

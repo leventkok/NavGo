@@ -10,6 +10,7 @@ import 'package:navgo_mobile/core/utils/maps_launcher.dart';
 import 'package:navgo_mobile/core/widgets/manual_area_dialog.dart';
 import 'package:navgo_mobile/core/models/itinerary_model.dart';
 import 'package:navgo_mobile/data/itinerary_service.dart';
+import 'package:navgo_mobile/data/library_refresh.dart';
 import 'package:navgo_mobile/data/location_service.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
@@ -64,10 +65,22 @@ class _PlanViewContentState extends State<_PlanViewContent>
   @override
   void initState() {
     super.initState();
+    LibraryRefresh.signal.addListener(_onLibraryRefresh);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_refreshLocationOnOpen());
       unawaited(_loadLibrarySections());
     });
+  }
+
+  @override
+  void dispose() {
+    LibraryRefresh.signal.removeListener(_onLibraryRefresh);
+    super.dispose();
+  }
+
+  void _onLibraryRefresh() {
+    if (!mounted) return;
+    unawaited(_loadLibrarySections());
   }
 
   Future<void> _loadLibrarySections() async {
@@ -291,57 +304,27 @@ class _PlanViewContentState extends State<_PlanViewContent>
     required String title,
     required List<ItineraryModel> items,
   }) {
-    final t = context.t;
+    if (items.isEmpty) return const [];
     return [
       const SizedBox(height: 28),
       Text(title, style: context.textTheme.titleLarge),
-      const SizedBox(height: 10),
-      if (items.isEmpty)
-        Text(t.plan.sectionEmpty, style: context.textTheme.bodyMedium)
-      else
-        SizedBox(
-          height: 112,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
-            itemBuilder: (context, i) {
-              final it = items[i];
-              return InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => context.push('${NavGoRoutes.trips}/detail/${it.id}'),
-                child: Container(
-                  width: 200,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        it.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.titleSmall,
-                      ),
-                      const Spacer(),
-                      Text(
-                        it.area.isEmpty ? t.trips.noArea : it.area,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
+      const SizedBox(height: 14),
+      SizedBox(
+        height: 176,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: items.length,
+          separatorBuilder: (context, index) => const SizedBox(width: 12),
+          itemBuilder: (context, i) {
+            final it = items[i];
+            return suggestionCard(
+              context,
+              suggestion: suggestionFromItinerary(it),
+              onTap: () => context.push('${NavGoRoutes.trips}/detail/${it.id}'),
+            );
+          },
         ),
+      ),
     ];
   }
 
@@ -542,6 +525,7 @@ class _PlanViewContentState extends State<_PlanViewContent>
                   _savingItinerary = false;
                 });
                 await _itineraryService.setFavorite(saved.id, favorited: true);
+                LibraryRefresh.bump();
                 await _loadLibrarySections();
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(

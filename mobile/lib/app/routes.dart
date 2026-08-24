@@ -9,6 +9,7 @@ import 'package:navgo_mobile/views/profile/profile_view.dart';
 import 'package:navgo_mobile/views/route_map/route_map_args.dart';
 import 'package:navgo_mobile/views/route_map/route_map_view.dart';
 import 'package:navgo_mobile/views/splash/splash_view.dart';
+import 'package:navgo_mobile/views/trips/create_route_view.dart';
 import 'package:navgo_mobile/views/trips/itinerary_detail_view.dart';
 import 'package:navgo_mobile/views/trips/trips_view.dart';
 import 'package:navgo_mobile/widgets/navgo_shell.dart';
@@ -91,6 +92,10 @@ class NavGoRoutes {
                   path: trips,
                   builder: (context, state) => const TripsView(),
                   routes: [
+                    GoRoute(
+                      path: 'create',
+                      builder: (context, state) => const CreateRouteView(),
+                    ),
                     GoRoute(
                       path: 'detail/:id',
                       builder: (context, state) {

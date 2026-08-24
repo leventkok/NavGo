@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Persists blended session material from handshake/bind.
@@ -31,6 +33,23 @@ class AuthTokenStore {
   static Future<String?> readToken() async {
     try {
       return await _storage.read(key: _kToken);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Reads `user_id` from the blended JWT payload (no signature verify).
+  static Future<String?> readUserId() async {
+    final token = await readToken();
+    if (token == null || token.isEmpty) return null;
+    try {
+      final parts = token.split('.');
+      if (parts.length < 2) return null;
+      final normalized = base64Url.normalize(parts[1]);
+      final payload =
+          jsonDecode(utf8.decode(base64Url.decode(normalized))) as Map;
+      final id = '${payload['user_id'] ?? ''}';
+      return id.isEmpty ? null : id;
     } catch (_) {
       return null;
     }

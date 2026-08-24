@@ -267,6 +267,8 @@ class _Translations$trips$en extends Translations$trips$tr {
 	@override String get privateHint => 'Only you can see it.';
 	@override String get publicBadge => 'Public';
 	@override String get privateBadge => 'Private';
+	@override String get communityBadge => 'Community';
+	@override String get readOnlyHint => 'This route is shared with the community. You can travel it; only the owner can edit.';
 	@override String get likes => 'Likes';
 	@override String get comments => 'Comments';
 	@override String get commentHint => 'Write a comment…';
@@ -278,6 +280,24 @@ class _Translations$trips$en extends Translations$trips$tr {
 	@override String get saved => 'Saved to Trips';
 	@override String get favorite => 'Favorite';
 	@override String get unfavorite => 'Remove favorite';
+	@override String get createTitle => 'New route';
+	@override String get searchPlaces => 'Search places…';
+	@override String get bestMatch => 'Best match';
+	@override String get suggestedPlaces => 'Suggested places';
+	@override String get addStop => '+ Add Stop';
+	@override String get stopsHint => 'Drag to reorder or swipe left to delete. Tap the map to drop a stop pin.';
+	@override String get addNewStop => 'Add new stop';
+	@override String get saveRoute => 'Save route';
+	@override String get minStops => 'Add at least 1 stop';
+	@override String get alreadyAdded => 'Stop already added';
+	@override String get titleHint => 'Route title';
+	@override String get titleRequired => 'Route title is required';
+	@override String get deleteStop => 'Delete';
+	@override String get nearbyPlaces => 'Nearby places';
+	@override String get mapPickLoading => 'Adding location…';
+	@override String get mapPinFailed => 'No place found near this point';
+	@override String get myLocation => 'Go to my location';
+	@override String get locateFailed => 'Could not get location';
 }
 
 // Path: explore
@@ -938,6 +958,8 @@ extension on TranslationsEn {
 			'trips.privateHint' => 'Only you can see it.',
 			'trips.publicBadge' => 'Public',
 			'trips.privateBadge' => 'Private',
+			'trips.communityBadge' => 'Community',
+			'trips.readOnlyHint' => 'This route is shared with the community. You can travel it; only the owner can edit.',
 			'trips.likes' => 'Likes',
 			'trips.comments' => 'Comments',
 			'trips.commentHint' => 'Write a comment…',
@@ -949,6 +971,24 @@ extension on TranslationsEn {
 			'trips.saved' => 'Saved to Trips',
 			'trips.favorite' => 'Favorite',
 			'trips.unfavorite' => 'Remove favorite',
+			'trips.createTitle' => 'New route',
+			'trips.searchPlaces' => 'Search places…',
+			'trips.bestMatch' => 'Best match',
+			'trips.suggestedPlaces' => 'Suggested places',
+			'trips.addStop' => '+ Add Stop',
+			'trips.stopsHint' => 'Drag to reorder or swipe left to delete. Tap the map to drop a stop pin.',
+			'trips.addNewStop' => 'Add new stop',
+			'trips.saveRoute' => 'Save route',
+			'trips.minStops' => 'Add at least 1 stop',
+			'trips.alreadyAdded' => 'Stop already added',
+			'trips.titleHint' => 'Route title',
+			'trips.titleRequired' => 'Route title is required',
+			'trips.deleteStop' => 'Delete',
+			'trips.nearbyPlaces' => 'Nearby places',
+			'trips.mapPickLoading' => 'Adding location…',
+			'trips.mapPinFailed' => 'No place found near this point',
+			'trips.myLocation' => 'Go to my location',
+			'trips.locateFailed' => 'Could not get location',
 			'explore.title' => 'Explore',
 			'explore.subtitle' => 'Routes shared by the community.',
 			'explore.empty' => 'No routes in this mode yet.',

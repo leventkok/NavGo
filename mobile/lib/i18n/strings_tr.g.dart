@@ -531,6 +531,12 @@ class Translations$trips$tr {
 	/// tr: 'Gizli'
 	String get privateBadge => 'Gizli';
 
+	/// tr: 'Topluluk'
+	String get communityBadge => 'Topluluk';
+
+	/// tr: 'Bu rota toplulukta paylaşıldı. Sadece gezebilirsin; düzenleme yalnızca sahibine aittir.'
+	String get readOnlyHint => 'Bu rota toplulukta paylaşıldı. Sadece gezebilirsin; düzenleme yalnızca sahibine aittir.';
+
 	/// tr: 'Beğeni'
 	String get likes => 'Beğeni';
 
@@ -563,6 +569,60 @@ class Translations$trips$tr {
 
 	/// tr: 'Favoriden çıkar'
 	String get unfavorite => 'Favoriden çıkar';
+
+	/// tr: 'Yeni rota'
+	String get createTitle => 'Yeni rota';
+
+	/// tr: 'Yer ara…'
+	String get searchPlaces => 'Yer ara…';
+
+	/// tr: 'En iyi eşleşme'
+	String get bestMatch => 'En iyi eşleşme';
+
+	/// tr: 'Önerilen yerler'
+	String get suggestedPlaces => 'Önerilen yerler';
+
+	/// tr: '+ Durak ekle'
+	String get addStop => '+ Durak ekle';
+
+	/// tr: 'Sürükleyerek sırala veya sola kaydırarak sil. Haritaya basınca pin ile durak eklenir.'
+	String get stopsHint => 'Sürükleyerek sırala veya sola kaydırarak sil. Haritaya basınca pin ile durak eklenir.';
+
+	/// tr: 'Yeni durak ekle'
+	String get addNewStop => 'Yeni durak ekle';
+
+	/// tr: 'Rotayı kaydet'
+	String get saveRoute => 'Rotayı kaydet';
+
+	/// tr: 'En az 1 durak ekle'
+	String get minStops => 'En az 1 durak ekle';
+
+	/// tr: 'Bu durak zaten eklendi'
+	String get alreadyAdded => 'Bu durak zaten eklendi';
+
+	/// tr: 'Rota başlığı'
+	String get titleHint => 'Rota başlığı';
+
+	/// tr: 'Rota başlığı zorunlu'
+	String get titleRequired => 'Rota başlığı zorunlu';
+
+	/// tr: 'Sil'
+	String get deleteStop => 'Sil';
+
+	/// tr: 'Yakındaki yerler'
+	String get nearbyPlaces => 'Yakındaki yerler';
+
+	/// tr: 'Konum ekleniyor…'
+	String get mapPickLoading => 'Konum ekleniyor…';
+
+	/// tr: 'Bu noktaya yakın yer bulunamadı'
+	String get mapPinFailed => 'Bu noktaya yakın yer bulunamadı';
+
+	/// tr: 'Konumuma git'
+	String get myLocation => 'Konumuma git';
+
+	/// tr: 'Konum alınamadı'
+	String get locateFailed => 'Konum alınamadı';
 }
 
 // Path: explore
@@ -1500,6 +1560,8 @@ extension on Translations {
 			'trips.privateHint' => 'Sadece sen görürsün.',
 			'trips.publicBadge' => 'Herkese açık',
 			'trips.privateBadge' => 'Gizli',
+			'trips.communityBadge' => 'Topluluk',
+			'trips.readOnlyHint' => 'Bu rota toplulukta paylaşıldı. Sadece gezebilirsin; düzenleme yalnızca sahibine aittir.',
 			'trips.likes' => 'Beğeni',
 			'trips.comments' => 'Yorum',
 			'trips.commentHint' => 'Yorum yaz…',
@@ -1511,6 +1573,24 @@ extension on Translations {
 			'trips.saved' => 'Gezilere kaydedildi',
 			'trips.favorite' => 'Favorile',
 			'trips.unfavorite' => 'Favoriden çıkar',
+			'trips.createTitle' => 'Yeni rota',
+			'trips.searchPlaces' => 'Yer ara…',
+			'trips.bestMatch' => 'En iyi eşleşme',
+			'trips.suggestedPlaces' => 'Önerilen yerler',
+			'trips.addStop' => '+ Durak ekle',
+			'trips.stopsHint' => 'Sürükleyerek sırala veya sola kaydırarak sil. Haritaya basınca pin ile durak eklenir.',
+			'trips.addNewStop' => 'Yeni durak ekle',
+			'trips.saveRoute' => 'Rotayı kaydet',
+			'trips.minStops' => 'En az 1 durak ekle',
+			'trips.alreadyAdded' => 'Bu durak zaten eklendi',
+			'trips.titleHint' => 'Rota başlığı',
+			'trips.titleRequired' => 'Rota başlığı zorunlu',
+			'trips.deleteStop' => 'Sil',
+			'trips.nearbyPlaces' => 'Yakındaki yerler',
+			'trips.mapPickLoading' => 'Konum ekleniyor…',
+			'trips.mapPinFailed' => 'Bu noktaya yakın yer bulunamadı',
+			'trips.myLocation' => 'Konumuma git',
+			'trips.locateFailed' => 'Konum alınamadı',
 			'explore.title' => 'Keşfet',
 			'explore.subtitle' => 'Topluluğun paylaştığı rotalar.',
 			'explore.empty' => 'Bu modda henüz rota yok.',

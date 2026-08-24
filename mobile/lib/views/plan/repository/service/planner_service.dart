@@ -238,6 +238,7 @@ class PlannerService {
     int maxResults = 5,
     double? lat,
     double? lng,
+    int? radiusM,
   }) async {
     final data = <String, dynamic>{
       'query': query.isEmpty ? area : query,
@@ -248,7 +249,7 @@ class PlannerService {
     if (lat != null && lng != null) {
       data['lat'] = lat;
       data['lng'] = lng;
-      data['radius_m'] = 2500;
+      data['radius_m'] = radiusM ?? 2500;
     }
     final res = await _dio.post(
       '/api/v1/places/search',

@@ -4,7 +4,9 @@ import 'package:navgo_mobile/app/routes.dart';
 import 'package:navgo_mobile/core/extensions/core_extensions.dart';
 import 'package:navgo_mobile/core/models/itinerary_model.dart';
 import 'package:navgo_mobile/core/themes/app_colors.dart';
+import 'package:navgo_mobile/core/widgets/itinerary_feed_card.dart';
 import 'package:navgo_mobile/data/itinerary_service.dart';
+import 'package:navgo_mobile/data/library_refresh.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
 
 class TripsView extends StatefulWidget {
@@ -22,18 +24,26 @@ class _TripsViewState extends State<TripsView>
   List<ItineraryModel> _favorites = const [];
   var _loading = true;
   String? _error;
+  final _busyIds = <String>{};
 
   @override
   void initState() {
     super.initState();
     _tabs = TabController(length: 2, vsync: this);
+    LibraryRefresh.signal.addListener(_onLibraryRefresh);
     _refresh();
   }
 
   @override
   void dispose() {
+    LibraryRefresh.signal.removeListener(_onLibraryRefresh);
     _tabs.dispose();
     super.dispose();
+  }
+
+  void _onLibraryRefresh() {
+    if (!mounted) return;
+    _refresh();
   }
 
   Future<void> _refresh() async {
@@ -59,62 +69,58 @@ class _TripsViewState extends State<TripsView>
     }
   }
 
-  Future<void> _createRoute() async {
-    final titleCtrl = TextEditingController();
-    final queryCtrl = TextEditingController();
-    final areaCtrl = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.t.trips.newRoute),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleCtrl,
-              decoration: InputDecoration(labelText: context.t.trips.titleLabel),
-            ),
-            TextField(
-              controller: areaCtrl,
-              decoration: InputDecoration(labelText: context.t.trips.areaLabel),
-            ),
-            TextField(
-              controller: queryCtrl,
-              decoration: InputDecoration(hintText: context.t.trips.addStopHint),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.t.common.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.t.common.save)),
-        ],
+  void _replaceInLists(ItineraryModel next) {
+    setState(() {
+      _owned = [
+        for (final it in _owned)
+          if (it.id == next.id) next else it,
+      ];
+      _favorites = [
+        for (final it in _favorites)
+          if (it.id == next.id) next else it,
+      ];
+    });
+  }
+
+  Future<void> _toggleFavorite(ItineraryModel it) async {
+    if (_busyIds.contains(it.id)) return;
+    setState(() => _busyIds.add(it.id));
+    final nextFav = !it.favoritedByMe;
+    _replaceInLists(it.copyWith(favoritedByMe: nextFav));
+    try {
+      await _svc.setFavorite(it.id, favorited: nextFav);
+      LibraryRefresh.bump();
+      await _refresh();
+    } catch (_) {
+      _replaceInLists(it);
+    } finally {
+      if (mounted) setState(() => _busyIds.remove(it.id));
+    }
+  }
+
+  Future<void> _toggleLike(ItineraryModel it) async {
+    if (!it.isPublic || _busyIds.contains(it.id)) return;
+    setState(() => _busyIds.add(it.id));
+    final nextLiked = !it.likedByMe;
+    _replaceInLists(
+      it.copyWith(
+        likedByMe: nextLiked,
+        likeCount: it.likeCount + (nextLiked ? 1 : -1),
       ),
     );
-    if (ok != true || !mounted) return;
-    final title = titleCtrl.text.trim();
-    final query = queryCtrl.text.trim();
-    if (title.isEmpty || query.isEmpty) return;
     try {
-      final places = await _svc.searchPlaces(query: query, area: areaCtrl.text.trim());
-      if (places.isEmpty || !mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.t.trips.noPlacesFound)),
-        );
-        return;
-      }
-      final created = await _svc.save(
-        title: title,
-        prompt: title,
-        area: areaCtrl.text.trim(),
-        stops: places.take(4).toList(),
-      );
-      if (!mounted) return;
-      await context.push('${NavGoRoutes.trips}/detail/${created.id}');
-      await _refresh();
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      await _svc.setLiked(it.id, liked: nextLiked);
+      LibraryRefresh.bump();
+    } catch (_) {
+      _replaceInLists(it);
+    } finally {
+      if (mounted) setState(() => _busyIds.remove(it.id));
     }
+  }
+
+  Future<void> _createRoute() async {
+    await context.push('${NavGoRoutes.trips}/create');
+    await _refresh();
   }
 
   Widget _list(List<ItineraryModel> items) {
@@ -149,27 +155,30 @@ class _TripsViewState extends State<TripsView>
     return RefreshIndicator(
       onRefresh: _refresh,
       child: ListView.separated(
-        padding: context.paddingNormal,
+        padding: EdgeInsets.fromLTRB(
+          0,
+          8,
+          0,
+          context.paddingNormal.bottom + 88,
+        ),
         itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        separatorBuilder: (_, _) => const SizedBox(height: 18),
         itemBuilder: (context, i) {
           final it = items[i];
-          return ListTile(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            tileColor: context.cSurface,
-            title: Text(it.title),
-            subtitle: Text(
-              [
-                if (it.area.isNotEmpty) it.area,
-                if (it.isPublic) t.trips.publicBadge else t.trips.privateBadge,
-                if (it.likeCount > 0) '${it.likeCount} ♥',
-              ].join(' · '),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () async {
+          return ItineraryFeedCard(
+            itinerary: it,
+            onOpen: () async {
               await context.push('${NavGoRoutes.trips}/detail/${it.id}');
               await _refresh();
             },
+            onLike: it.isPublic ? () => _toggleLike(it) : null,
+            onComment: it.isPublic
+                ? () async {
+                    await context.push('${NavGoRoutes.trips}/detail/${it.id}');
+                    await _refresh();
+                  }
+                : null,
+            onFavorite: () => _toggleFavorite(it),
           );
         },
       ),

@@ -4,6 +4,7 @@ import 'package:navgo_mobile/core/models/itinerary_model.dart';
 import 'package:navgo_mobile/core/models/place_model.dart';
 import 'package:navgo_mobile/core/models/route_models.dart';
 import 'package:navgo_mobile/data/auth_service.dart';
+import 'package:navgo_mobile/data/auth_token_store.dart';
 
 class ItineraryService {
   ItineraryService({Dio? dio, String? baseUrl, AuthService? auth})
@@ -27,6 +28,20 @@ class ItineraryService {
   Options _authOpts(String token) => Options(
         headers: {'Authorization': 'Bearer $token'},
       );
+
+  Future<ItineraryModel> _withOwnership(
+    ItineraryModel it, {
+    bool forceOwned = false,
+  }) async {
+    if (it.ownedByMe || forceOwned) {
+      return forceOwned && !it.ownedByMe ? it.copyWith(ownedByMe: true) : it;
+    }
+    final uid = await AuthTokenStore.readUserId();
+    if (uid != null && uid == it.userId) {
+      return it.copyWith(ownedByMe: true);
+    }
+    return it;
+  }
 
   Future<ItineraryModel> save({
     required String title,
@@ -68,7 +83,10 @@ class ItineraryService {
       data: body,
       options: _authOpts(token),
     );
-    return ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map));
+    return _withOwnership(
+      ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map)),
+      forceOwned: true,
+    );
   }
 
   Future<ItineraryModel> update(
@@ -111,7 +129,10 @@ class ItineraryService {
       data: data,
       options: _authOpts(token),
     );
-    return ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map));
+    return _withOwnership(
+      ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map)),
+      forceOwned: true,
+    );
   }
 
   Future<void> delete(String id) async {
@@ -127,18 +148,27 @@ class ItineraryService {
       options: _authOpts(token),
     );
     final items = (res.data['items'] as List<dynamic>? ?? []);
-    return [
-      for (final item in items)
-        if (item is Map)
+    final forceOwned = tab == 'owned' || tab == 'recent';
+    final out = <ItineraryModel>[];
+    for (final item in items) {
+      if (item is! Map) continue;
+      out.add(
+        await _withOwnership(
           ItineraryModel.fromJson(Map<String, dynamic>.from(item)),
-    ];
+          forceOwned: forceOwned,
+        ),
+      );
+    }
+    return out;
   }
 
   Future<ItineraryModel> getById(String id) async {
     final token = await _token();
     final res =
         await _dio.get('/api/v1/itineraries/$id', options: _authOpts(token));
-    return ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map));
+    return _withOwnership(
+      ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map)),
+    );
   }
 
   Future<ItineraryModel> getBySlug(String slug) async {
@@ -147,7 +177,9 @@ class ItineraryService {
       '/api/v1/itineraries/public/$slug',
       options: _authOpts(token),
     );
-    return ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map));
+    return _withOwnership(
+      ItineraryModel.fromJson(Map<String, dynamic>.from(res.data as Map)),
+    );
   }
 
   Future<void> setFavorite(String id, {required bool favorited}) async {
@@ -218,11 +250,16 @@ class ItineraryService {
       options: _authOpts(token),
     );
     final items = (res.data['items'] as List<dynamic>? ?? []);
-    return [
-      for (final item in items)
-        if (item is Map)
+    final out = <ItineraryModel>[];
+    for (final item in items) {
+      if (item is! Map) continue;
+      out.add(
+        await _withOwnership(
           ItineraryModel.fromJson(Map<String, dynamic>.from(item)),
-    ];
+        ),
+      );
+    }
+    return out;
   }
 
   Future<List<PlaceModel>> searchPlaces({

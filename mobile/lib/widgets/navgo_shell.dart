@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:navgo_mobile/core/extensions/core_extensions.dart';
 import 'package:navgo_mobile/core/themes/app_colors.dart';
+import 'package:navgo_mobile/data/library_refresh.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
 
 enum NavGoTab { plan, trips, explore, profile }
@@ -26,6 +27,9 @@ class NavGoShell extends StatelessWidget {
                 index,
                 initialLocation: index == navigationShell.currentIndex,
               );
+              if (index == NavGoTab.trips.index) {
+                LibraryRefresh.bump();
+              }
             },
           ),
         ],

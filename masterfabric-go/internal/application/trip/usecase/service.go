@@ -106,28 +106,7 @@ func (s *Service) SaveItinerary(ctx context.Context, userID uuid.UUID, req dto.S
 		if order == 0 {
 			order = i + 1
 		}
-		// Prefer cache/upstream truth for lat/lng when available.
-		if p, err := s.places.GetByPlaceID(ctx, st.PlaceID); err == nil && p != nil {
-			stops = append(stops, trip.Stop{
-				PlaceID:          p.PlaceID,
-				DisplayName:      p.DisplayName,
-				FormattedAddress: p.FormattedAddress,
-				Location:         p.Location,
-				Order:            order,
-				Types:            p.Types,
-				GoogleMapsURI:    p.GoogleMapsURI,
-			})
-			continue
-		}
-		stops = append(stops, trip.Stop{
-			PlaceID:          st.PlaceID,
-			DisplayName:      st.DisplayName,
-			FormattedAddress: st.FormattedAddress,
-			Location:         st.Location,
-			Order:            order,
-			Types:            st.Types,
-			GoogleMapsURI:    st.GoogleMapsURI,
-		})
+		stops = append(stops, resolveStop(ctx, s.places, st, order))
 	}
 
 	it := &trip.Itinerary{
@@ -159,6 +138,7 @@ func (s *Service) SaveItinerary(ctx context.Context, userID uuid.UUID, req dto.S
 	if err := s.itineraries.Create(ctx, it); err != nil {
 		return nil, err
 	}
+	it.OwnedByMe = true
 	return it, nil
 }
 
@@ -220,17 +200,7 @@ func (s *Service) UpdateItinerary(ctx context.Context, userID, id uuid.UUID, req
 			if order == 0 {
 				order = i + 1
 			}
-			if p, err := s.places.GetByPlaceID(ctx, st.PlaceID); err == nil && p != nil {
-				stops = append(stops, trip.Stop{
-					PlaceID: p.PlaceID, DisplayName: p.DisplayName, FormattedAddress: p.FormattedAddress,
-					Location: p.Location, Order: order, Types: p.Types, GoogleMapsURI: p.GoogleMapsURI,
-				})
-				continue
-			}
-			stops = append(stops, trip.Stop{
-				PlaceID: st.PlaceID, DisplayName: st.DisplayName, FormattedAddress: st.FormattedAddress,
-				Location: st.Location, Order: order, Types: st.Types, GoogleMapsURI: st.GoogleMapsURI,
-			})
+			stops = append(stops, resolveStop(ctx, s.places, st, order))
 		}
 		it.Stops = stops
 	}
@@ -252,6 +222,7 @@ func (s *Service) UpdateItinerary(ctx context.Context, userID, id uuid.UUID, req
 	if err := s.itineraries.Update(ctx, it); err != nil {
 		return nil, err
 	}
+	it.OwnedByMe = true
 	return it, nil
 }
 
@@ -270,6 +241,7 @@ func (s *Service) GetItineraryForViewer(ctx context.Context, viewerID, id uuid.U
 	if viewerID != uuid.Nil {
 		it.FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, id)
 		it.LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, id)
+		it.OwnedByMe = it.UserID == viewerID
 		if it.UserID == viewerID {
 			_ = s.itineraries.TouchOpened(ctx, id, viewerID)
 		}
@@ -285,6 +257,7 @@ func (s *Service) GetPublicBySlug(ctx context.Context, slug string, viewerID uui
 	if viewerID != uuid.Nil {
 		it.FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, it.ID)
 		it.LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, it.ID)
+		it.OwnedByMe = it.UserID == viewerID
 	}
 	return it, nil
 }
@@ -292,11 +265,33 @@ func (s *Service) GetPublicBySlug(ctx context.Context, slug string, viewerID uui
 func (s *Service) ListMyItineraries(ctx context.Context, userID uuid.UUID, tab string, limit, offset int) ([]trip.Itinerary, error) {
 	switch strings.ToLower(strings.TrimSpace(tab)) {
 	case "favorites", "favorited":
-		return s.itineraries.ListFavorites(ctx, userID, limit, offset)
+		list, err := s.itineraries.ListFavorites(ctx, userID, limit, offset)
+		if err != nil {
+			return nil, err
+		}
+		for i := range list {
+			list[i].OwnedByMe = list[i].UserID == userID
+			list[i].FavoritedByMe = true
+		}
+		return list, nil
 	case "recent":
-		return s.itineraries.ListRecentOpened(ctx, userID, limit)
+		list, err := s.itineraries.ListRecentOpened(ctx, userID, limit)
+		if err != nil {
+			return nil, err
+		}
+		for i := range list {
+			list[i].OwnedByMe = true
+		}
+		return list, nil
 	default:
-		return s.itineraries.ListByUser(ctx, userID, limit, offset)
+		list, err := s.itineraries.ListByUser(ctx, userID, limit, offset)
+		if err != nil {
+			return nil, err
+		}
+		for i := range list {
+			list[i].OwnedByMe = true
+		}
+		return list, nil
 	}
 }
 
@@ -379,6 +374,7 @@ func (s *Service) ExploreRoutes(ctx context.Context, viewerID uuid.UUID, req dto
 		for i := range list {
 			list[i].FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, list[i].ID)
 			list[i].LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, list[i].ID)
+			list[i].OwnedByMe = list[i].UserID == viewerID
 		}
 	}
 	return list, nil
@@ -489,6 +485,40 @@ func (s *Service) PlanDay(ctx context.Context, req dto.PlanDayRequest) (*dto.Pla
 		resp.Itinerary = it
 	}
 	return resp, nil
+}
+
+func resolveStop(ctx context.Context, client places.PlacesClient, st dto.StopInput, order int) trip.Stop {
+	out := trip.Stop{
+		PlaceID:          st.PlaceID,
+		DisplayName:      strings.TrimSpace(st.DisplayName),
+		FormattedAddress: strings.TrimSpace(st.FormattedAddress),
+		Location:         st.Location,
+		Order:            order,
+		Types:            st.Types,
+		GoogleMapsURI:    st.GoogleMapsURI,
+	}
+	p, err := client.GetByPlaceID(ctx, st.PlaceID)
+	if err != nil || p == nil {
+		return out
+	}
+	out.PlaceID = p.PlaceID
+	if out.DisplayName == "" {
+		out.DisplayName = p.DisplayName
+	}
+	if out.FormattedAddress == "" {
+		out.FormattedAddress = p.FormattedAddress
+	}
+	// Keep client map-pin coordinates when provided; otherwise use Places location.
+	if out.Location.Latitude == 0 && out.Location.Longitude == 0 {
+		out.Location = p.Location
+	}
+	if len(out.Types) == 0 {
+		out.Types = p.Types
+	}
+	if out.GoogleMapsURI == "" {
+		out.GoogleMapsURI = p.GoogleMapsURI
+	}
+	return out
 }
 
 func (s *Service) resolvePlaceIDs(ctx context.Context, ids []string) ([]places.Place, error) {
