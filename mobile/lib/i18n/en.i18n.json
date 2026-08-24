@@ -252,13 +252,30 @@
   "profile": {
     "title": "Profile",
     "noLocation": "No location",
+    "sectionTravelProfile": "Travel profile",
+    "sectionAccount": "Account settings",
+    "sectionApp": "App settings",
     "labelLocation": "Location",
     "labelTempo": "Tempo",
     "labelInterests": "Interests",
     "labelGroup": "Group",
     "labelTransport": "Transport",
     "labelLanguage": "Language",
-    "resetOnboarding": "Reset onboarding"
+    "labelEmail": "Email",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "changePasswordCta": "Update",
+    "passwordChanged": "Password updated",
+    "passwordMismatch": "Passwords do not match",
+    "passwordWrong": "Current password is incorrect",
+    "passwordMin": "Password must be at least 8 characters",
+    "noEmail": "—",
+    "logout": "Sign out",
+    "logoutConfirmTitle": "Do you want to sign out?",
+    "logoutConfirmYes": "Yes",
+    "logoutConfirmNo": "No"
   },
   "explore": {
     "title": "Explore",
@@ -299,5 +316,29 @@
   "splash": {
     "tagline": "Grounded day plans",
     "continueAction": "Continue"
+  },
+  "auth": {
+    "tabLogin": "Sign in",
+    "tabRegister": "Register",
+    "loginSubtitle": "Continue with your account — plans stay tied to you.",
+    "registerSubtitle": "Create an account — sign in with email and password.",
+    "emailLabel": "Email",
+    "emailHint": "you@email.com",
+    "passwordLabel": "Password",
+    "passwordHintRegister": "At least 8 characters",
+    "firstNameLabel": "First name",
+    "lastNameLabel": "Last name",
+    "loginCta": "Sign in",
+    "registerCta": "Create account",
+    "errorEmail": "Enter a valid email",
+    "errorPasswordMin": "Password must be at least 8 characters",
+    "errorPasswordRequired": "Password is required",
+    "errorFirstName": "First name is required",
+    "errorLastName": "Last name is required",
+    "errorInvalidCredentials": "Incorrect email or password",
+    "errorEmailTaken": "This email is already registered — try signing in",
+    "errorValidation": "Check your details and try again",
+    "errorConnection": "Couldn’t reach the server. Check your connection.",
+    "errorGeneric": "Something went wrong. Please try again."
   }
 }

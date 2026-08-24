@@ -49,6 +49,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$explore$en explore = _Translations$explore$en._(_root);
 	@override late final _Translations$trips$en trips = _Translations$trips$en._(_root);
 	@override late final _Translations$splash$en splash = _Translations$splash$en._(_root);
+	@override late final _Translations$auth$en auth = _Translations$auth$en._(_root);
 }
 
 // Path: common
@@ -211,13 +212,30 @@ class _Translations$profile$en extends Translations$profile$tr {
 	// Translations
 	@override String get title => 'Profile';
 	@override String get noLocation => 'No location';
+	@override String get sectionTravelProfile => 'Travel profile';
+	@override String get sectionAccount => 'Account settings';
+	@override String get sectionApp => 'App settings';
 	@override String get labelLocation => 'Location';
 	@override String get labelTempo => 'Tempo';
 	@override String get labelInterests => 'Interests';
 	@override String get labelGroup => 'Group';
 	@override String get labelTransport => 'Transport';
 	@override String get labelLanguage => 'Language';
-	@override String get resetOnboarding => 'Reset onboarding';
+	@override String get labelEmail => 'Email';
+	@override String get changePassword => 'Change password';
+	@override String get currentPassword => 'Current password';
+	@override String get newPassword => 'New password';
+	@override String get confirmPassword => 'Confirm password';
+	@override String get changePasswordCta => 'Update';
+	@override String get passwordChanged => 'Password updated';
+	@override String get passwordMismatch => 'Passwords do not match';
+	@override String get passwordWrong => 'Current password is incorrect';
+	@override String get passwordMin => 'Password must be at least 8 characters';
+	@override String get noEmail => '—';
+	@override String get logout => 'Sign out';
+	@override String get logoutConfirmTitle => 'Do you want to sign out?';
+	@override String get logoutConfirmYes => 'Yes';
+	@override String get logoutConfirmNo => 'No';
 }
 
 // Path: explore
@@ -254,6 +272,37 @@ class _Translations$splash$en extends Translations$splash$tr {
 	// Translations
 	@override String get tagline => 'Grounded day plans';
 	@override String get continueAction => 'Continue';
+}
+
+// Path: auth
+class _Translations$auth$en extends Translations$auth$tr {
+	_Translations$auth$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get tabLogin => 'Sign in';
+	@override String get tabRegister => 'Register';
+	@override String get loginSubtitle => 'Continue with your account — plans stay tied to you.';
+	@override String get registerSubtitle => 'Create an account — sign in with email and password.';
+	@override String get emailLabel => 'Email';
+	@override String get emailHint => 'you@email.com';
+	@override String get passwordLabel => 'Password';
+	@override String get passwordHintRegister => 'At least 8 characters';
+	@override String get firstNameLabel => 'First name';
+	@override String get lastNameLabel => 'Last name';
+	@override String get loginCta => 'Sign in';
+	@override String get registerCta => 'Create account';
+	@override String get errorEmail => 'Enter a valid email';
+	@override String get errorPasswordMin => 'Password must be at least 8 characters';
+	@override String get errorPasswordRequired => 'Password is required';
+	@override String get errorFirstName => 'First name is required';
+	@override String get errorLastName => 'Last name is required';
+	@override String get errorInvalidCredentials => 'Incorrect email or password';
+	@override String get errorEmailTaken => 'This email is already registered — try signing in';
+	@override String get errorValidation => 'Check your details and try again';
+	@override String get errorConnection => 'Couldn’t reach the server. Check your connection.';
+	@override String get errorGeneric => 'Something went wrong. Please try again.';
 }
 
 // Path: common.tempo
@@ -888,13 +937,30 @@ extension on TranslationsEn {
 			'location.manualEntry.fallback' => 'Couldn’t resolve location. Type a city or district to continue.',
 			'profile.title' => 'Profile',
 			'profile.noLocation' => 'No location',
+			'profile.sectionTravelProfile' => 'Travel profile',
+			'profile.sectionAccount' => 'Account settings',
+			'profile.sectionApp' => 'App settings',
 			'profile.labelLocation' => 'Location',
 			'profile.labelTempo' => 'Tempo',
 			'profile.labelInterests' => 'Interests',
 			'profile.labelGroup' => 'Group',
 			'profile.labelTransport' => 'Transport',
 			'profile.labelLanguage' => 'Language',
-			'profile.resetOnboarding' => 'Reset onboarding',
+			'profile.labelEmail' => 'Email',
+			'profile.changePassword' => 'Change password',
+			'profile.currentPassword' => 'Current password',
+			'profile.newPassword' => 'New password',
+			'profile.confirmPassword' => 'Confirm password',
+			'profile.changePasswordCta' => 'Update',
+			'profile.passwordChanged' => 'Password updated',
+			'profile.passwordMismatch' => 'Passwords do not match',
+			'profile.passwordWrong' => 'Current password is incorrect',
+			'profile.passwordMin' => 'Password must be at least 8 characters',
+			'profile.noEmail' => '—',
+			'profile.logout' => 'Sign out',
+			'profile.logoutConfirmTitle' => 'Do you want to sign out?',
+			'profile.logoutConfirmYes' => 'Yes',
+			'profile.logoutConfirmNo' => 'No',
 			'explore.title' => 'Explore',
 			'explore.subtitle' => 'Ideas for any city or region. Pick your destination on the Plan tab.',
 			'explore.destinations.istanbul.name' => 'Istanbul',
@@ -915,6 +981,28 @@ extension on TranslationsEn {
 			'trips.emptyBody' => 'Create a day on the Plan tab — it will appear here.',
 			'splash.tagline' => 'Grounded day plans',
 			'splash.continueAction' => 'Continue',
+			'auth.tabLogin' => 'Sign in',
+			'auth.tabRegister' => 'Register',
+			'auth.loginSubtitle' => 'Continue with your account — plans stay tied to you.',
+			'auth.registerSubtitle' => 'Create an account — sign in with email and password.',
+			'auth.emailLabel' => 'Email',
+			'auth.emailHint' => 'you@email.com',
+			'auth.passwordLabel' => 'Password',
+			'auth.passwordHintRegister' => 'At least 8 characters',
+			'auth.firstNameLabel' => 'First name',
+			'auth.lastNameLabel' => 'Last name',
+			'auth.loginCta' => 'Sign in',
+			'auth.registerCta' => 'Create account',
+			'auth.errorEmail' => 'Enter a valid email',
+			'auth.errorPasswordMin' => 'Password must be at least 8 characters',
+			'auth.errorPasswordRequired' => 'Password is required',
+			'auth.errorFirstName' => 'First name is required',
+			'auth.errorLastName' => 'Last name is required',
+			'auth.errorInvalidCredentials' => 'Incorrect email or password',
+			'auth.errorEmailTaken' => 'This email is already registered — try signing in',
+			'auth.errorValidation' => 'Check your details and try again',
+			'auth.errorConnection' => 'Couldn’t reach the server. Check your connection.',
+			'auth.errorGeneric' => 'Something went wrong. Please try again.',
 			_ => null,
 		};
 	}

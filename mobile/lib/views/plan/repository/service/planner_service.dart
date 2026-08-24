@@ -3,8 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:navgo_mobile/core/constants/api_constants.dart';
 import 'package:navgo_mobile/core/models/place_model.dart';
 import 'package:navgo_mobile/core/models/route_models.dart';
-import 'package:navgo_mobile/data/auth_token_store.dart';
-import 'package:navgo_mobile/flavors/app_flavor.dart';
+import 'package:navgo_mobile/data/auth_service.dart';
 import 'package:navgo_mobile/views/plan/models/plan_suggestion.dart';
 
 class PlanIntent {
@@ -31,99 +30,24 @@ class PlanIntent {
 }
 
 class PlannerService {
-  PlannerService({Dio? dio, String? baseUrl})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: baseUrl ?? defaultApiBaseUrl(),
-              connectTimeout: const Duration(seconds: 60),
-              receiveTimeout: const Duration(seconds: 180),
-              sendTimeout: const Duration(seconds: 60),
-              headers: {'Content-Type': 'application/json'},
+  PlannerService({Dio? dio, String? baseUrl, AuthService? auth})
+      : _dio = dio ??
+            Dio(
+              BaseOptions(
+                baseUrl: baseUrl ?? defaultApiBaseUrl(),
+                connectTimeout: const Duration(seconds: 60),
+                receiveTimeout: const Duration(seconds: 180),
+                sendTimeout: const Duration(seconds: 60),
+                headers: {'Content-Type': 'application/json'},
+              ),
             ),
-          );
+        _auth = auth ?? AuthService(baseUrl: baseUrl);
 
   final Dio _dio;
+  final AuthService _auth;
 
-  /// Handshake → login/register → bind. Prod forbids hardcoded demo unless
-  /// `--dart-define=NAVGO_ALLOW_DEMO=true` (dev flavor default allows demo).
-  Future<String> ensureSession() async {
-    final cached = await AuthTokenStore.readToken();
-    if (cached != null && cached.isNotEmpty) {
-      return cached;
-    }
-
-    const defineEmail = String.fromEnvironment('NAVGO_USER_EMAIL');
-    const definePassword = String.fromEnvironment('NAVGO_USER_PASSWORD');
-    const allowDemoDefine = bool.fromEnvironment(
-      'NAVGO_ALLOW_DEMO',
-      defaultValue: false,
-    );
-
-    final allowDemo =
-        allowDemoDefine || currentAppFlavor == AppFlavor.dev || kDebugMode;
-    var email = defineEmail;
-    var password = definePassword;
-    if (email.isEmpty || password.isEmpty) {
-      if (!allowDemo) {
-        throw StateError(
-          'Production auth required: pass --dart-define=NAVGO_USER_EMAIL=... '
-          'and NAVGO_USER_PASSWORD=..., or complete a prior bind session.',
-        );
-      }
-      email = 'demo@navgo.local';
-      password = 'NavGoDemo1!';
-    }
-
-    final hs = await _dio.post('/api/v1/auth/handshake', data: {});
-    final handshakeId = hs.data['handshake_id'] as String;
-    final barrier = hs.data['barrier'] as String;
-    final channelPath = hs.data['channel_path'] as String?;
-
-    Future<Response<dynamic>> login() {
-      return _dio.post(
-        '/api/v1/auth/login',
-        data: {
-          'email': email,
-          'password': password,
-          'handshake_id': handshakeId,
-        },
-      );
-    }
-
-    Response<dynamic> loginRes;
-    try {
-      loginRes = await login();
-    } catch (_) {
-      await _dio.post(
-        '/api/v1/auth/register',
-        data: {
-          'email': email,
-          'password': password,
-          'first_name': 'NavGo',
-          'last_name': allowDemo ? 'Demo' : 'User',
-          'handshake_id': handshakeId,
-        },
-      );
-      loginRes = await login();
-    }
-
-    final userToken = loginRes.data['token'] as String;
-    final bind = await _dio.post(
-      '/api/v1/auth/bind',
-      data: {'handshake_id': handshakeId, 'barrier': barrier},
-      options: Options(headers: {'Authorization': 'Bearer $userToken'}),
-    );
-    final blended = bind.data['token'] as String;
-    await AuthTokenStore.save(
-      blendedToken: blended,
-      channelPath: channelPath ?? (bind.data['channel_path'] as String? ?? ''),
-      barrier: barrier,
-      handshakeId: handshakeId,
-    );
-    return blended;
-  }
+  /// Requires a prior login/register bind session (no silent demo).
+  Future<String> ensureSession() => _auth.requireToken();
 
   /// Returns null when LLM is unavailable (503) or request fails.
   Future<PlanIntent?> parseIntent({
@@ -230,9 +154,20 @@ class PlannerService {
         if (card.title.isEmpty || card.query.isEmpty) continue;
         cards.add(card);
       }
-      if (cards.isEmpty) return null;
+      if (cards.isEmpty) {
+        debugPrint('PlannerService.suggestDayCards: OK but empty cards');
+        return null;
+      }
+      debugPrint(
+        'PlannerService.suggestDayCards: OK count=${cards.length} '
+        'titles=${cards.map((c) => c.title).take(4).join(" | ")}',
+      );
       return cards.take(4).toList();
-    } on DioException {
+    } on DioException catch (e) {
+      debugPrint(
+        'PlannerService.suggestDayCards: ${e.response?.statusCode} '
+        '${e.response?.data ?? e.message}',
+      );
       return null;
     }
   }
@@ -345,11 +280,19 @@ class PlannerService {
       data['origin_lat'] = originLat;
       data['origin_lng'] = originLng;
     }
-    final res = await _dio.post(
-      '/api/v1/routes/build',
-      data: data,
-      options: Options(headers: {'Authorization': 'Bearer $token'}),
-    );
-    return RouteModel.fromJson(res.data as Map<String, dynamic>);
+    try {
+      final res = await _dio.post(
+        '/api/v1/routes/build',
+        data: data,
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
+      );
+      return RouteModel.fromJson(res.data as Map<String, dynamic>);
+    } on DioException catch (e) {
+      debugPrint(
+        'PlannerService.buildRoute: ${e.response?.statusCode} '
+        '${e.response?.data ?? e.message}',
+      );
+      rethrow;
+    }
   }
 }

@@ -169,6 +169,7 @@ func New(deps Dependencies) *chi.Mux {
 				// User routes
 				if deps.IAMHandler != nil {
 					r.Get("/me", deps.IAMHandler.GetMe)
+					r.Post("/me/password", deps.IAMHandler.ChangePassword)
 					r.With(maybeRequirePermission(deps.RBACService, "user:read")).Route("/users", func(r chi.Router) {
 						r.Get("/", deps.IAMHandler.ListUsers)
 						r.Get("/{id}", deps.IAMHandler.GetUser)

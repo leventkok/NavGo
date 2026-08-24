@@ -12,7 +12,7 @@ void main() {
     LocaleSettings.setLocaleSync(AppLocale.tr);
   });
 
-  testWidgets('Splash shows NavGo brand then routes to onboarding', (tester) async {
+  testWidgets('Splash shows NavGo brand then routes to auth', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final session = SessionRepository(prefs);
@@ -27,6 +27,6 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
-    expect(find.text('Devam'), findsOneWidget);
+    expect(find.text('Giriş'), findsWidgets);
   });
 }
