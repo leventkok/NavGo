@@ -9,6 +9,7 @@ import 'package:navgo_mobile/views/profile/profile_view.dart';
 import 'package:navgo_mobile/views/route_map/route_map_args.dart';
 import 'package:navgo_mobile/views/route_map/route_map_view.dart';
 import 'package:navgo_mobile/views/splash/splash_view.dart';
+import 'package:navgo_mobile/views/trips/itinerary_detail_view.dart';
 import 'package:navgo_mobile/views/trips/trips_view.dart';
 import 'package:navgo_mobile/widgets/navgo_shell.dart';
 
@@ -55,6 +56,13 @@ class NavGoRoutes {
           path: onboarding,
           builder: (context, state) => OnboardingView(session: session),
         ),
+        GoRoute(
+          path: '/r/:slug',
+          builder: (context, state) {
+            final slug = state.pathParameters['slug']!;
+            return ItineraryDetailView(shareSlug: slug);
+          },
+        ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
             return NavGoShell(navigationShell: navigationShell);
@@ -82,6 +90,22 @@ class NavGoRoutes {
                 GoRoute(
                   path: trips,
                   builder: (context, state) => const TripsView(),
+                  routes: [
+                    GoRoute(
+                      path: 'detail/:id',
+                      builder: (context, state) {
+                        final id = state.pathParameters['id']!;
+                        return ItineraryDetailView(itineraryId: id);
+                      },
+                    ),
+                    GoRoute(
+                      path: 'r/:slug',
+                      builder: (context, state) {
+                        final slug = state.pathParameters['slug']!;
+                        return ItineraryDetailView(shareSlug: slug);
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -89,7 +113,7 @@ class NavGoRoutes {
               routes: [
                 GoRoute(
                   path: explore,
-                  builder: (context, state) => const ExploreView(),
+                  builder: (context, state) => ExploreView(session: session),
                 ),
               ],
             ),

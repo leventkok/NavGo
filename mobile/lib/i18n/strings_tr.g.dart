@@ -47,8 +47,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$routeMap$tr routeMap = Translations$routeMap$tr.internal(_root);
 	late final Translations$location$tr location = Translations$location$tr.internal(_root);
 	late final Translations$profile$tr profile = Translations$profile$tr.internal(_root);
-	late final Translations$explore$tr explore = Translations$explore$tr.internal(_root);
 	late final Translations$trips$tr trips = Translations$trips$tr.internal(_root);
+	late final Translations$explore$tr explore = Translations$explore$tr.internal(_root);
 	late final Translations$splash$tr splash = Translations$splash$tr.internal(_root);
 	late final Translations$auth$tr auth = Translations$auth$tr.internal(_root);
 }
@@ -66,6 +66,9 @@ class Translations$common$tr {
 
 	/// tr: 'Vazgeç'
 	String get cancel => 'Vazgeç';
+
+	/// tr: 'Kaydet'
+	String get save => 'Kaydet';
 
 	/// tr: 'Devam'
 	String get continueAction => 'Devam';
@@ -162,6 +165,18 @@ class Translations$plan$tr {
 
 	/// tr: 'Bir ruh hali seç, durakları önizle, sonra günü kur.'
 	String get quickStartBody => 'Bir ruh hali seç, durakları önizle, sonra günü kur.';
+
+	/// tr: 'En son gezdiklerin'
+	String get sectionRecent => 'En son gezdiklerin';
+
+	/// tr: 'Senin oluşturdukların'
+	String get sectionYours => 'Senin oluşturdukların';
+
+	/// tr: 'Topluluk öne çıkanlar'
+	String get sectionCommunity => 'Topluluk öne çıkanlar';
+
+	/// tr: 'Henüz yok'
+	String get sectionEmpty => 'Henüz yok';
 
 	/// tr: 'Gün planı'
 	String get defaultPlanTitle => 'Gün planı';
@@ -457,23 +472,6 @@ class Translations$profile$tr {
 	String get logoutConfirmNo => 'Hayır';
 }
 
-// Path: explore
-class Translations$explore$tr {
-	Translations$explore$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Explore'
-	String get title => 'Explore';
-
-	/// tr: 'Herhangi bir şehir veya bölge için fikirler. Plan sekmesinde destinasyonunu seç.'
-	String get subtitle => 'Herhangi bir şehir veya bölge için fikirler. Plan sekmesinde destinasyonunu seç.';
-
-	late final Translations$explore$destinations$tr destinations = Translations$explore$destinations$tr.internal(_root);
-}
-
 // Path: trips
 class Translations$trips$tr {
 	Translations$trips$tr.internal(this._root);
@@ -482,17 +480,128 @@ class Translations$trips$tr {
 
 	// Translations
 
-	/// tr: 'Trips'
-	String get title => 'Trips';
+	/// tr: 'Geziler'
+	String get title => 'Geziler';
 
-	/// tr: 'Kaydettiğin gün planları burada listelenir.'
-	String get subtitle => 'Kaydettiğin gün planları burada listelenir.';
+	/// tr: 'Oluşturduğun ve favorilediğin rotalar.'
+	String get subtitle => 'Oluşturduğun ve favorilediğin rotalar.';
 
-	/// tr: 'Henüz kayıtlı trip yok'
-	String get emptyTitle => 'Henüz kayıtlı trip yok';
+	/// tr: 'Henüz rota yok'
+	String get emptyTitle => 'Henüz rota yok';
 
-	/// tr: 'Plan sekmesinden bir gün oluştur, sonra burada görünecek.'
-	String get emptyBody => 'Plan sekmesinden bir gün oluştur, sonra burada görünecek.';
+	/// tr: 'Yeni rota oluştur veya planı favorilere ekle.'
+	String get emptyBody => 'Yeni rota oluştur veya planı favorilere ekle.';
+
+	/// tr: 'Benim rotalarım'
+	String get tabOwned => 'Benim rotalarım';
+
+	/// tr: 'Favoriler'
+	String get tabFavorites => 'Favoriler';
+
+	/// tr: 'Yeni rota'
+	String get newRoute => 'Yeni rota';
+
+	/// tr: 'Başlık'
+	String get titleLabel => 'Başlık';
+
+	/// tr: 'Bölge'
+	String get areaLabel => 'Bölge';
+
+	/// tr: 'Durak ara…'
+	String get addStopHint => 'Durak ara…';
+
+	/// tr: 'Rota'
+	String get detailTitle => 'Rota';
+
+	/// tr: 'Duraklar'
+	String get stops => 'Duraklar';
+
+	/// tr: 'Herkese açık'
+	String get publicToggle => 'Herkese açık';
+
+	/// tr: 'Keşfet’te görünür ve paylaşılabilir.'
+	String get publicHint => 'Keşfet’te görünür ve paylaşılabilir.';
+
+	/// tr: 'Sadece sen görürsün.'
+	String get privateHint => 'Sadece sen görürsün.';
+
+	/// tr: 'Herkese açık'
+	String get publicBadge => 'Herkese açık';
+
+	/// tr: 'Gizli'
+	String get privateBadge => 'Gizli';
+
+	/// tr: 'Beğeni'
+	String get likes => 'Beğeni';
+
+	/// tr: 'Yorum'
+	String get comments => 'Yorum';
+
+	/// tr: 'Yorum yaz…'
+	String get commentHint => 'Yorum yaz…';
+
+	/// tr: 'Paylaşım linki kopyalandı'
+	String get linkCopied => 'Paylaşım linki kopyalandı';
+
+	/// tr: 'Rota yüklenemedi'
+	String get loadError => 'Rota yüklenemedi';
+
+	/// tr: 'Bölge yok'
+	String get noArea => 'Bölge yok';
+
+	/// tr: 'Yer bulunamadı'
+	String get noPlacesFound => 'Yer bulunamadı';
+
+	/// tr: 'Gezilere kaydet'
+	String get saveToTrips => 'Gezilere kaydet';
+
+	/// tr: 'Gezilere kaydedildi'
+	String get saved => 'Gezilere kaydedildi';
+
+	/// tr: 'Favorile'
+	String get favorite => 'Favorile';
+
+	/// tr: 'Favoriden çıkar'
+	String get unfavorite => 'Favoriden çıkar';
+}
+
+// Path: explore
+class Translations$explore$tr {
+	Translations$explore$tr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// tr: 'Keşfet'
+	String get title => 'Keşfet';
+
+	/// tr: 'Topluluğun paylaştığı rotalar.'
+	String get subtitle => 'Topluluğun paylaştığı rotalar.';
+
+	/// tr: 'Bu modda henüz rota yok.'
+	String get empty => 'Bu modda henüz rota yok.';
+
+	/// tr: 'Top'
+	String get modeTop => 'Top';
+
+	/// tr: 'Hot'
+	String get modeHot => 'Hot';
+
+	/// tr: 'Seveceklerin'
+	String get modeForYou => 'Seveceklerin';
+
+	/// tr: 'Yakın'
+	String get modeNearby => 'Yakın';
+
+	/// tr: 'Genel'
+	String get modeAll => 'Genel';
+
+	/// tr: 'beğeni'
+	String get likes => 'beğeni';
+
+	/// tr: 'yorum'
+	String get comments => 'yorum';
 }
 
 // Path: splash
@@ -992,21 +1101,6 @@ class Translations$location$manualEntry$tr {
 	String get fallback => 'Konum çözülemedi. Şehir veya ilçe yazarak devam edebilirsin.';
 }
 
-// Path: explore.destinations
-class Translations$explore$destinations$tr {
-	Translations$explore$destinations$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final Translations$explore$destinations$istanbul$tr istanbul = Translations$explore$destinations$istanbul$tr.internal(_root);
-	late final Translations$explore$destinations$cappadocia$tr cappadocia = Translations$explore$destinations$cappadocia$tr.internal(_root);
-	late final Translations$explore$destinations$rome$tr rome = Translations$explore$destinations$rome$tr.internal(_root);
-	late final Translations$explore$destinations$lisbon$tr lisbon = Translations$explore$destinations$lisbon$tr.internal(_root);
-	late final Translations$explore$destinations$tokyo$tr tokyo = Translations$explore$destinations$tokyo$tr.internal(_root);
-	late final Translations$explore$destinations$barcelona$tr barcelona = Translations$explore$destinations$barcelona$tr.internal(_root);
-}
-
 // Path: plan.chat.thinking
 class Translations$plan$chat$thinking$tr {
 	Translations$plan$chat$thinking$tr.internal(this._root);
@@ -1166,96 +1260,6 @@ class Translations$plan$routelistFallback$food$tr {
 	String get subtitle => 'Esnaf, pazar ve sokak lezzeti';
 }
 
-// Path: explore.destinations.istanbul
-class Translations$explore$destinations$istanbul$tr {
-	Translations$explore$destinations$istanbul$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'İstanbul'
-	String get name => 'İstanbul';
-
-	/// tr: 'Tarihi yarımada · Boğaz · kahve'
-	String get blurb => 'Tarihi yarımada · Boğaz · kahve';
-}
-
-// Path: explore.destinations.cappadocia
-class Translations$explore$destinations$cappadocia$tr {
-	Translations$explore$destinations$cappadocia$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Kapadokya'
-	String get name => 'Kapadokya';
-
-	/// tr: 'Vadiler · gün doğumu · yürüyüş'
-	String get blurb => 'Vadiler · gün doğumu · yürüyüş';
-}
-
-// Path: explore.destinations.rome
-class Translations$explore$destinations$rome$tr {
-	Translations$explore$destinations$rome$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Roma'
-	String get name => 'Roma';
-
-	/// tr: 'Forum · Trastevere · gelato'
-	String get blurb => 'Forum · Trastevere · gelato';
-}
-
-// Path: explore.destinations.lisbon
-class Translations$explore$destinations$lisbon$tr {
-	Translations$explore$destinations$lisbon$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Lizbon'
-	String get name => 'Lizbon';
-
-	/// tr: 'Alfama · tramvay · miradouro'
-	String get blurb => 'Alfama · tramvay · miradouro';
-}
-
-// Path: explore.destinations.tokyo
-class Translations$explore$destinations$tokyo$tr {
-	Translations$explore$destinations$tokyo$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Tokyo'
-	String get name => 'Tokyo';
-
-	/// tr: 'Mahalleler · tapınak · ramen'
-	String get blurb => 'Mahalleler · tapınak · ramen';
-}
-
-// Path: explore.destinations.barcelona
-class Translations$explore$destinations$barcelona$tr {
-	Translations$explore$destinations$barcelona$tr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// tr: 'Barselona'
-	String get name => 'Barselona';
-
-	/// tr: 'Gotik mahalle · plaj · tapas'
-	String get blurb => 'Gotik mahalle · plaj · tapas';
-}
-
 /// The flat map containing all translations for locale <tr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -1266,6 +1270,7 @@ extension on Translations {
 		return switch (path) {
 			'common.brand' => 'NavGo',
 			'common.cancel' => 'Vazgeç',
+			'common.save' => 'Kaydet',
 			'common.continueAction' => 'Devam',
 			'common.ok' => 'Tamam',
 			'common.retry' => 'Tekrar dene',
@@ -1327,6 +1332,10 @@ extension on Translations {
 			'plan.quickStart' => 'Senin için rotalar',
 			'plan.quickStartNeedLocation' => 'Konumunu seç, ardından bir rota önerisi aç.',
 			'plan.quickStartBody' => 'Bir ruh hali seç, durakları önizle, sonra günü kur.',
+			'plan.sectionRecent' => 'En son gezdiklerin',
+			'plan.sectionYours' => 'Senin oluşturdukların',
+			'plan.sectionCommunity' => 'Topluluk öne çıkanlar',
+			'plan.sectionEmpty' => 'Henüz yok',
 			'plan.defaultPlanTitle' => 'Gün planı',
 			'plan.routeSummary' => ({required Object km, required Object mins, required Object provider}) => '${km} km · ~${mins} dk · ${provider}',
 			'plan.greetingMorning' => 'Günaydın',
@@ -1474,24 +1483,44 @@ extension on Translations {
 			'profile.logoutConfirmTitle' => 'Çıkış yapmak istiyor musunuz?',
 			'profile.logoutConfirmYes' => 'Evet',
 			'profile.logoutConfirmNo' => 'Hayır',
-			'explore.title' => 'Explore',
-			'explore.subtitle' => 'Herhangi bir şehir veya bölge için fikirler. Plan sekmesinde destinasyonunu seç.',
-			'explore.destinations.istanbul.name' => 'İstanbul',
-			'explore.destinations.istanbul.blurb' => 'Tarihi yarımada · Boğaz · kahve',
-			'explore.destinations.cappadocia.name' => 'Kapadokya',
-			'explore.destinations.cappadocia.blurb' => 'Vadiler · gün doğumu · yürüyüş',
-			'explore.destinations.rome.name' => 'Roma',
-			'explore.destinations.rome.blurb' => 'Forum · Trastevere · gelato',
-			'explore.destinations.lisbon.name' => 'Lizbon',
-			'explore.destinations.lisbon.blurb' => 'Alfama · tramvay · miradouro',
-			'explore.destinations.tokyo.name' => 'Tokyo',
-			'explore.destinations.tokyo.blurb' => 'Mahalleler · tapınak · ramen',
-			'explore.destinations.barcelona.name' => 'Barselona',
-			'explore.destinations.barcelona.blurb' => 'Gotik mahalle · plaj · tapas',
-			'trips.title' => 'Trips',
-			'trips.subtitle' => 'Kaydettiğin gün planları burada listelenir.',
-			'trips.emptyTitle' => 'Henüz kayıtlı trip yok',
-			'trips.emptyBody' => 'Plan sekmesinden bir gün oluştur, sonra burada görünecek.',
+			'trips.title' => 'Geziler',
+			'trips.subtitle' => 'Oluşturduğun ve favorilediğin rotalar.',
+			'trips.emptyTitle' => 'Henüz rota yok',
+			'trips.emptyBody' => 'Yeni rota oluştur veya planı favorilere ekle.',
+			'trips.tabOwned' => 'Benim rotalarım',
+			'trips.tabFavorites' => 'Favoriler',
+			'trips.newRoute' => 'Yeni rota',
+			'trips.titleLabel' => 'Başlık',
+			'trips.areaLabel' => 'Bölge',
+			'trips.addStopHint' => 'Durak ara…',
+			'trips.detailTitle' => 'Rota',
+			'trips.stops' => 'Duraklar',
+			'trips.publicToggle' => 'Herkese açık',
+			'trips.publicHint' => 'Keşfet’te görünür ve paylaşılabilir.',
+			'trips.privateHint' => 'Sadece sen görürsün.',
+			'trips.publicBadge' => 'Herkese açık',
+			'trips.privateBadge' => 'Gizli',
+			'trips.likes' => 'Beğeni',
+			'trips.comments' => 'Yorum',
+			'trips.commentHint' => 'Yorum yaz…',
+			'trips.linkCopied' => 'Paylaşım linki kopyalandı',
+			'trips.loadError' => 'Rota yüklenemedi',
+			'trips.noArea' => 'Bölge yok',
+			'trips.noPlacesFound' => 'Yer bulunamadı',
+			'trips.saveToTrips' => 'Gezilere kaydet',
+			'trips.saved' => 'Gezilere kaydedildi',
+			'trips.favorite' => 'Favorile',
+			'trips.unfavorite' => 'Favoriden çıkar',
+			'explore.title' => 'Keşfet',
+			'explore.subtitle' => 'Topluluğun paylaştığı rotalar.',
+			'explore.empty' => 'Bu modda henüz rota yok.',
+			'explore.modeTop' => 'Top',
+			'explore.modeHot' => 'Hot',
+			'explore.modeForYou' => 'Seveceklerin',
+			'explore.modeNearby' => 'Yakın',
+			'explore.modeAll' => 'Genel',
+			'explore.likes' => 'beğeni',
+			'explore.comments' => 'yorum',
 			'splash.tagline' => 'Gerçek yerlerle gün planı',
 			'splash.continueAction' => 'Devam',
 			'auth.tabLogin' => 'Giriş',

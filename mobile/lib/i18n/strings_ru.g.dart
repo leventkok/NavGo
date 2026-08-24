@@ -46,8 +46,8 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$routeMap$ru routeMap = _Translations$routeMap$ru._(_root);
 	@override late final _Translations$location$ru location = _Translations$location$ru._(_root);
 	@override late final _Translations$profile$ru profile = _Translations$profile$ru._(_root);
-	@override late final _Translations$explore$ru explore = _Translations$explore$ru._(_root);
 	@override late final _Translations$trips$ru trips = _Translations$trips$ru._(_root);
+	@override late final _Translations$explore$ru explore = _Translations$explore$ru._(_root);
 	@override late final _Translations$splash$ru splash = _Translations$splash$ru._(_root);
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 }
@@ -61,6 +61,7 @@ class _Translations$common$ru extends Translations$common$tr {
 	// Translations
 	@override String get brand => 'NavGo';
 	@override String get cancel => 'Отмена';
+	@override String get save => 'Сохранить';
 	@override String get continueAction => 'Продолжить';
 	@override String get ok => 'OK';
 	@override String get retry => 'Повторить';
@@ -117,6 +118,10 @@ class _Translations$plan$ru extends Translations$plan$tr {
 	@override String get quickStart => 'Маршруты для вас';
 	@override String get quickStartNeedLocation => 'Выберите местоположение, затем откройте маршрут.';
 	@override String get quickStartBody => 'Выберите настроение, посмотрите остановки, затем соберите день.';
+	@override String get sectionRecent => 'Недавно посещённые';
+	@override String get sectionYours => 'Ваши маршруты';
+	@override String get sectionCommunity => 'Лучшее сообщества';
+	@override String get sectionEmpty => 'Пока пусто';
 	@override String get defaultPlanTitle => 'План дня';
 	@override String routeSummary({required Object km, required Object mins, required Object provider}) => '${km} км · ~${mins} мин · ${provider}';
 	@override String get greetingMorning => 'Доброе утро';
@@ -238,18 +243,6 @@ class _Translations$profile$ru extends Translations$profile$tr {
 	@override String get logoutConfirmNo => 'Нет';
 }
 
-// Path: explore
-class _Translations$explore$ru extends Translations$explore$tr {
-	_Translations$explore$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Обзор';
-	@override String get subtitle => 'Идеи для любого города или региона. Пункт назначения выберите во вкладке «План».';
-	@override late final _Translations$explore$destinations$ru destinations = _Translations$explore$destinations$ru._(_root);
-}
-
 // Path: trips
 class _Translations$trips$ru extends Translations$trips$tr {
 	_Translations$trips$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -258,9 +251,52 @@ class _Translations$trips$ru extends Translations$trips$tr {
 
 	// Translations
 	@override String get title => 'Поездки';
-	@override String get subtitle => 'Сохранённые планы дня появятся здесь.';
-	@override String get emptyTitle => 'Пока нет сохранённых поездок';
-	@override String get emptyBody => 'Создайте день во вкладке «План» — он появится здесь.';
+	@override String get subtitle => 'Созданные и избранные маршруты.';
+	@override String get emptyTitle => 'Пока нет маршрутов';
+	@override String get emptyBody => 'Создайте маршрут или добавьте в избранное.';
+	@override String get tabOwned => 'Мои маршруты';
+	@override String get tabFavorites => 'Избранное';
+	@override String get newRoute => 'Новый маршрут';
+	@override String get titleLabel => 'Название';
+	@override String get areaLabel => 'Район';
+	@override String get addStopHint => 'Поиск остановки…';
+	@override String get detailTitle => 'Маршрут';
+	@override String get stops => 'Остановки';
+	@override String get publicToggle => 'Публичный';
+	@override String get publicHint => 'Виден в Обзоре и доступен для шаринга.';
+	@override String get privateHint => 'Видите только вы.';
+	@override String get publicBadge => 'Публичный';
+	@override String get privateBadge => 'Приватный';
+	@override String get likes => 'Лайки';
+	@override String get comments => 'Комментарии';
+	@override String get commentHint => 'Написать комментарий…';
+	@override String get linkCopied => 'Ссылка скопирована';
+	@override String get loadError => 'Не удалось загрузить';
+	@override String get noArea => 'Без района';
+	@override String get noPlacesFound => 'Места не найдены';
+	@override String get saveToTrips => 'Сохранить в Поездки';
+	@override String get saved => 'Сохранено в Поездки';
+	@override String get favorite => 'В избранное';
+	@override String get unfavorite => 'Убрать из избранного';
+}
+
+// Path: explore
+class _Translations$explore$ru extends Translations$explore$tr {
+	_Translations$explore$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Обзор';
+	@override String get subtitle => 'Маршруты сообщества.';
+	@override String get empty => 'В этом режиме пока нет маршрутов.';
+	@override String get modeTop => 'Top';
+	@override String get modeHot => 'Hot';
+	@override String get modeForYou => 'Для вас';
+	@override String get modeNearby => 'Рядом';
+	@override String get modeAll => 'Все';
+	@override String get likes => 'лайки';
+	@override String get comments => 'комментарии';
 }
 
 // Path: splash
@@ -549,21 +585,6 @@ class _Translations$location$manualEntry$ru extends Translations$location$manual
 	@override String get fallback => 'Не удалось определить местоположение. Введите город или район.';
 }
 
-// Path: explore.destinations
-class _Translations$explore$destinations$ru extends Translations$explore$destinations$tr {
-	_Translations$explore$destinations$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$explore$destinations$istanbul$ru istanbul = _Translations$explore$destinations$istanbul$ru._(_root);
-	@override late final _Translations$explore$destinations$cappadocia$ru cappadocia = _Translations$explore$destinations$cappadocia$ru._(_root);
-	@override late final _Translations$explore$destinations$rome$ru rome = _Translations$explore$destinations$rome$ru._(_root);
-	@override late final _Translations$explore$destinations$lisbon$ru lisbon = _Translations$explore$destinations$lisbon$ru._(_root);
-	@override late final _Translations$explore$destinations$tokyo$ru tokyo = _Translations$explore$destinations$tokyo$ru._(_root);
-	@override late final _Translations$explore$destinations$barcelona$ru barcelona = _Translations$explore$destinations$barcelona$ru._(_root);
-}
-
 // Path: plan.chat.thinking
 class _Translations$plan$chat$thinking$ru extends Translations$plan$chat$thinking$tr {
 	_Translations$plan$chat$thinking$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -677,72 +698,6 @@ class _Translations$plan$routelistFallback$food$ru extends Translations$plan$rou
 	@override String get subtitle => 'Рынок, локальная еда, уличные закуски';
 }
 
-// Path: explore.destinations.istanbul
-class _Translations$explore$destinations$istanbul$ru extends Translations$explore$destinations$istanbul$tr {
-	_Translations$explore$destinations$istanbul$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Стамбул';
-	@override String get blurb => 'Исторический полуостров · Босфор · кофе';
-}
-
-// Path: explore.destinations.cappadocia
-class _Translations$explore$destinations$cappadocia$ru extends Translations$explore$destinations$cappadocia$tr {
-	_Translations$explore$destinations$cappadocia$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Каппадокия';
-	@override String get blurb => 'Долины · рассвет · прогулки';
-}
-
-// Path: explore.destinations.rome
-class _Translations$explore$destinations$rome$ru extends Translations$explore$destinations$rome$tr {
-	_Translations$explore$destinations$rome$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Рим';
-	@override String get blurb => 'Форум · Трастевере · джелато';
-}
-
-// Path: explore.destinations.lisbon
-class _Translations$explore$destinations$lisbon$ru extends Translations$explore$destinations$lisbon$tr {
-	_Translations$explore$destinations$lisbon$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Лиссабон';
-	@override String get blurb => 'Алфама · трамвай · смотровые';
-}
-
-// Path: explore.destinations.tokyo
-class _Translations$explore$destinations$tokyo$ru extends Translations$explore$destinations$tokyo$tr {
-	_Translations$explore$destinations$tokyo$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Токио';
-	@override String get blurb => 'Районы · храмы · рамен';
-}
-
-// Path: explore.destinations.barcelona
-class _Translations$explore$destinations$barcelona$ru extends Translations$explore$destinations$barcelona$tr {
-	_Translations$explore$destinations$barcelona$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Барселона';
-	@override String get blurb => 'Готический квартал · пляж · тапас';
-}
-
 /// The flat map containing all translations for locale <ru>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -753,6 +708,7 @@ extension on TranslationsRu {
 		return switch (path) {
 			'common.brand' => 'NavGo',
 			'common.cancel' => 'Отмена',
+			'common.save' => 'Сохранить',
 			'common.continueAction' => 'Продолжить',
 			'common.ok' => 'OK',
 			'common.retry' => 'Повторить',
@@ -814,6 +770,10 @@ extension on TranslationsRu {
 			'plan.quickStart' => 'Маршруты для вас',
 			'plan.quickStartNeedLocation' => 'Выберите местоположение, затем откройте маршрут.',
 			'plan.quickStartBody' => 'Выберите настроение, посмотрите остановки, затем соберите день.',
+			'plan.sectionRecent' => 'Недавно посещённые',
+			'plan.sectionYours' => 'Ваши маршруты',
+			'plan.sectionCommunity' => 'Лучшее сообщества',
+			'plan.sectionEmpty' => 'Пока пусто',
 			'plan.defaultPlanTitle' => 'План дня',
 			'plan.routeSummary' => ({required Object km, required Object mins, required Object provider}) => '${km} км · ~${mins} мин · ${provider}',
 			'plan.greetingMorning' => 'Доброе утро',
@@ -961,24 +921,44 @@ extension on TranslationsRu {
 			'profile.logoutConfirmTitle' => 'Выйти из аккаунта?',
 			'profile.logoutConfirmYes' => 'Да',
 			'profile.logoutConfirmNo' => 'Нет',
-			'explore.title' => 'Обзор',
-			'explore.subtitle' => 'Идеи для любого города или региона. Пункт назначения выберите во вкладке «План».',
-			'explore.destinations.istanbul.name' => 'Стамбул',
-			'explore.destinations.istanbul.blurb' => 'Исторический полуостров · Босфор · кофе',
-			'explore.destinations.cappadocia.name' => 'Каппадокия',
-			'explore.destinations.cappadocia.blurb' => 'Долины · рассвет · прогулки',
-			'explore.destinations.rome.name' => 'Рим',
-			'explore.destinations.rome.blurb' => 'Форум · Трастевере · джелато',
-			'explore.destinations.lisbon.name' => 'Лиссабон',
-			'explore.destinations.lisbon.blurb' => 'Алфама · трамвай · смотровые',
-			'explore.destinations.tokyo.name' => 'Токио',
-			'explore.destinations.tokyo.blurb' => 'Районы · храмы · рамен',
-			'explore.destinations.barcelona.name' => 'Барселона',
-			'explore.destinations.barcelona.blurb' => 'Готический квартал · пляж · тапас',
 			'trips.title' => 'Поездки',
-			'trips.subtitle' => 'Сохранённые планы дня появятся здесь.',
-			'trips.emptyTitle' => 'Пока нет сохранённых поездок',
-			'trips.emptyBody' => 'Создайте день во вкладке «План» — он появится здесь.',
+			'trips.subtitle' => 'Созданные и избранные маршруты.',
+			'trips.emptyTitle' => 'Пока нет маршрутов',
+			'trips.emptyBody' => 'Создайте маршрут или добавьте в избранное.',
+			'trips.tabOwned' => 'Мои маршруты',
+			'trips.tabFavorites' => 'Избранное',
+			'trips.newRoute' => 'Новый маршрут',
+			'trips.titleLabel' => 'Название',
+			'trips.areaLabel' => 'Район',
+			'trips.addStopHint' => 'Поиск остановки…',
+			'trips.detailTitle' => 'Маршрут',
+			'trips.stops' => 'Остановки',
+			'trips.publicToggle' => 'Публичный',
+			'trips.publicHint' => 'Виден в Обзоре и доступен для шаринга.',
+			'trips.privateHint' => 'Видите только вы.',
+			'trips.publicBadge' => 'Публичный',
+			'trips.privateBadge' => 'Приватный',
+			'trips.likes' => 'Лайки',
+			'trips.comments' => 'Комментарии',
+			'trips.commentHint' => 'Написать комментарий…',
+			'trips.linkCopied' => 'Ссылка скопирована',
+			'trips.loadError' => 'Не удалось загрузить',
+			'trips.noArea' => 'Без района',
+			'trips.noPlacesFound' => 'Места не найдены',
+			'trips.saveToTrips' => 'Сохранить в Поездки',
+			'trips.saved' => 'Сохранено в Поездки',
+			'trips.favorite' => 'В избранное',
+			'trips.unfavorite' => 'Убрать из избранного',
+			'explore.title' => 'Обзор',
+			'explore.subtitle' => 'Маршруты сообщества.',
+			'explore.empty' => 'В этом режиме пока нет маршрутов.',
+			'explore.modeTop' => 'Top',
+			'explore.modeHot' => 'Hot',
+			'explore.modeForYou' => 'Для вас',
+			'explore.modeNearby' => 'Рядом',
+			'explore.modeAll' => 'Все',
+			'explore.likes' => 'лайки',
+			'explore.comments' => 'комментарии',
 			'splash.tagline' => 'Планы дня по реальным местам',
 			'splash.continueAction' => 'Продолжить',
 			'auth.tabLogin' => 'Вход',

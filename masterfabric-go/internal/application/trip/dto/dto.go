@@ -36,6 +36,7 @@ type StopInput struct {
 }
 
 type SaveItineraryRequest struct {
+	Title            string         `json:"title"`
 	Prompt           string         `json:"prompt" validate:"required"`
 	Locale           string         `json:"locale"`
 	Area             string         `json:"area"`
@@ -47,7 +48,39 @@ type SaveItineraryRequest struct {
 	GoogleMapsURL    string         `json:"google_maps_url"`
 	DistanceMeters   int64          `json:"distance_meters"`
 	DurationSeconds  int64          `json:"duration_seconds"`
+	Visibility       string         `json:"visibility"`
 	OrganizationID   *uuid.UUID     `json:"organization_id"`
+}
+
+type UpdateItineraryRequest struct {
+	Title            *string        `json:"title"`
+	Prompt           *string        `json:"prompt"`
+	Locale           *string        `json:"locale"`
+	Area             *string        `json:"area"`
+	DurationLabel    *string        `json:"duration_label"`
+	ClientMeta       map[string]any `json:"client_meta"`
+	Stops            []StopInput    `json:"stops"`
+	OverviewPolyline *string        `json:"overview_polyline"`
+	GoogleMapsURL    *string        `json:"google_maps_url"`
+	DistanceMeters   *int64         `json:"distance_meters"`
+	DurationSeconds  *int64         `json:"duration_seconds"`
+	Visibility       *string        `json:"visibility"`
+}
+
+type ExploreRoutesRequest struct {
+	Mode      string   `json:"mode"`
+	Lat       float64  `json:"lat"`
+	Lng       float64  `json:"lng"`
+	RadiusKm  float64  `json:"radius_km"`
+	Interests []string `json:"interests"`
+	Tempo     string   `json:"tempo"`
+	GroupType string   `json:"group_type"`
+	Limit     int      `json:"limit"`
+	Offset    int      `json:"offset"`
+}
+
+type CreateCommentRequest struct {
+	Body string `json:"body" validate:"required,min=1,max=2000"`
 }
 
 type PlanDayRequest struct {

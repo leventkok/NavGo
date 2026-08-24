@@ -381,12 +381,22 @@ mixin PlannerWidgets {
     required VoidCallback onOpenRoute,
     required VoidCallback onOpenMaps,
     required VoidCallback onReset,
+    VoidCallback? onSaveToTrips,
+    bool saving = false,
+    bool saved = false,
   }) {
     final t = context.t;
     return Column(
       children: [
         PrimaryButton(label: t.routeMap.openRoute, onPressed: onOpenRoute),
         const SizedBox(height: 12),
+        if (onSaveToTrips != null) ...[
+          SecondaryButton(
+            label: saved ? t.trips.saved : t.trips.saveToTrips,
+            onPressed: (saving || saved) ? null : onSaveToTrips,
+          ),
+          const SizedBox(height: 12),
+        ],
         SecondaryButton(label: t.plan.openInGoogleMaps, onPressed: onOpenMaps),
         const SizedBox(height: 12),
         SecondaryButton(label: t.plan.backToHome, onPressed: onReset),

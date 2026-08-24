@@ -2,6 +2,7 @@
   "common": {
     "brand": "NavGo",
     "cancel": "Vazgeç",
+    "save": "Kaydet",
     "continueAction": "Devam",
     "ok": "Tamam",
     "retry": "Tekrar dene",
@@ -89,6 +90,10 @@
     "quickStart": "Senin için rotalar",
     "quickStartNeedLocation": "Konumunu seç, ardından bir rota önerisi aç.",
     "quickStartBody": "Bir ruh hali seç, durakları önizle, sonra günü kur.",
+    "sectionRecent": "En son gezdiklerin",
+    "sectionYours": "Senin oluşturdukların",
+    "sectionCommunity": "Topluluk öne çıkanlar",
+    "sectionEmpty": "Henüz yok",
     "defaultPlanTitle": "Gün planı",
     "routeSummary": "{km} km · ~{mins} dk · {provider}",
     "greetingMorning": "Günaydın",
@@ -277,41 +282,47 @@
     "logoutConfirmYes": "Evet",
     "logoutConfirmNo": "Hayır"
   },
-  "explore": {
-    "title": "Explore",
-    "subtitle": "Herhangi bir şehir veya bölge için fikirler. Plan sekmesinde destinasyonunu seç.",
-    "destinations": {
-      "istanbul": {
-        "name": "İstanbul",
-        "blurb": "Tarihi yarımada · Boğaz · kahve"
-      },
-      "cappadocia": {
-        "name": "Kapadokya",
-        "blurb": "Vadiler · gün doğumu · yürüyüş"
-      },
-      "rome": {
-        "name": "Roma",
-        "blurb": "Forum · Trastevere · gelato"
-      },
-      "lisbon": {
-        "name": "Lizbon",
-        "blurb": "Alfama · tramvay · miradouro"
-      },
-      "tokyo": {
-        "name": "Tokyo",
-        "blurb": "Mahalleler · tapınak · ramen"
-      },
-      "barcelona": {
-        "name": "Barselona",
-        "blurb": "Gotik mahalle · plaj · tapas"
-      }
-    }
-  },
   "trips": {
-    "title": "Trips",
-    "subtitle": "Kaydettiğin gün planları burada listelenir.",
-    "emptyTitle": "Henüz kayıtlı trip yok",
-    "emptyBody": "Plan sekmesinden bir gün oluştur, sonra burada görünecek."
+    "title": "Geziler",
+    "subtitle": "Oluşturduğun ve favorilediğin rotalar.",
+    "emptyTitle": "Henüz rota yok",
+    "emptyBody": "Yeni rota oluştur veya planı favorilere ekle.",
+    "tabOwned": "Benim rotalarım",
+    "tabFavorites": "Favoriler",
+    "newRoute": "Yeni rota",
+    "titleLabel": "Başlık",
+    "areaLabel": "Bölge",
+    "addStopHint": "Durak ara…",
+    "detailTitle": "Rota",
+    "stops": "Duraklar",
+    "publicToggle": "Herkese açık",
+    "publicHint": "Keşfet’te görünür ve paylaşılabilir.",
+    "privateHint": "Sadece sen görürsün.",
+    "publicBadge": "Herkese açık",
+    "privateBadge": "Gizli",
+    "likes": "Beğeni",
+    "comments": "Yorum",
+    "commentHint": "Yorum yaz…",
+    "linkCopied": "Paylaşım linki kopyalandı",
+    "loadError": "Rota yüklenemedi",
+    "noArea": "Bölge yok",
+    "noPlacesFound": "Yer bulunamadı",
+    "saveToTrips": "Gezilere kaydet",
+    "saved": "Gezilere kaydedildi",
+    "favorite": "Favorile",
+    "unfavorite": "Favoriden çıkar"
+  },
+  "explore": {
+    "title": "Keşfet",
+    "subtitle": "Topluluğun paylaştığı rotalar.",
+    "empty": "Bu modda henüz rota yok.",
+    "modeTop": "Top",
+    "modeHot": "Hot",
+    "modeForYou": "Seveceklerin",
+    "modeNearby": "Yakın",
+    "modeAll": "Genel",
+    "likes": "beğeni",
+    "comments": "yorum"
   },
   "splash": {
     "tagline": "Gerçek yerlerle gün planı",

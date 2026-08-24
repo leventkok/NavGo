@@ -2,6 +2,7 @@
   "common": {
     "brand": "NavGo",
     "cancel": "Отмена",
+    "save": "Сохранить",
     "continueAction": "Продолжить",
     "ok": "OK",
     "retry": "Повторить",
@@ -89,6 +90,10 @@
     "quickStart": "Маршруты для вас",
     "quickStartNeedLocation": "Выберите местоположение, затем откройте маршрут.",
     "quickStartBody": "Выберите настроение, посмотрите остановки, затем соберите день.",
+    "sectionRecent": "Недавно посещённые",
+    "sectionYours": "Ваши маршруты",
+    "sectionCommunity": "Лучшее сообщества",
+    "sectionEmpty": "Пока пусто",
     "defaultPlanTitle": "План дня",
     "routeSummary": "{km} км · ~{mins} мин · {provider}",
     "greetingMorning": "Доброе утро",
@@ -277,41 +282,47 @@
     "logoutConfirmYes": "Да",
     "logoutConfirmNo": "Нет"
   },
-  "explore": {
-    "title": "Обзор",
-    "subtitle": "Идеи для любого города или региона. Пункт назначения выберите во вкладке «План».",
-    "destinations": {
-      "istanbul": {
-        "name": "Стамбул",
-        "blurb": "Исторический полуостров · Босфор · кофе"
-      },
-      "cappadocia": {
-        "name": "Каппадокия",
-        "blurb": "Долины · рассвет · прогулки"
-      },
-      "rome": {
-        "name": "Рим",
-        "blurb": "Форум · Трастевере · джелато"
-      },
-      "lisbon": {
-        "name": "Лиссабон",
-        "blurb": "Алфама · трамвай · смотровые"
-      },
-      "tokyo": {
-        "name": "Токио",
-        "blurb": "Районы · храмы · рамен"
-      },
-      "barcelona": {
-        "name": "Барселона",
-        "blurb": "Готический квартал · пляж · тапас"
-      }
-    }
-  },
   "trips": {
     "title": "Поездки",
-    "subtitle": "Сохранённые планы дня появятся здесь.",
-    "emptyTitle": "Пока нет сохранённых поездок",
-    "emptyBody": "Создайте день во вкладке «План» — он появится здесь."
+    "subtitle": "Созданные и избранные маршруты.",
+    "emptyTitle": "Пока нет маршрутов",
+    "emptyBody": "Создайте маршрут или добавьте в избранное.",
+    "tabOwned": "Мои маршруты",
+    "tabFavorites": "Избранное",
+    "newRoute": "Новый маршрут",
+    "titleLabel": "Название",
+    "areaLabel": "Район",
+    "addStopHint": "Поиск остановки…",
+    "detailTitle": "Маршрут",
+    "stops": "Остановки",
+    "publicToggle": "Публичный",
+    "publicHint": "Виден в Обзоре и доступен для шаринга.",
+    "privateHint": "Видите только вы.",
+    "publicBadge": "Публичный",
+    "privateBadge": "Приватный",
+    "likes": "Лайки",
+    "comments": "Комментарии",
+    "commentHint": "Написать комментарий…",
+    "linkCopied": "Ссылка скопирована",
+    "loadError": "Не удалось загрузить",
+    "noArea": "Без района",
+    "noPlacesFound": "Места не найдены",
+    "saveToTrips": "Сохранить в Поездки",
+    "saved": "Сохранено в Поездки",
+    "favorite": "В избранное",
+    "unfavorite": "Убрать из избранного"
+  },
+  "explore": {
+    "title": "Обзор",
+    "subtitle": "Маршруты сообщества.",
+    "empty": "В этом режиме пока нет маршрутов.",
+    "modeTop": "Top",
+    "modeHot": "Hot",
+    "modeForYou": "Для вас",
+    "modeNearby": "Рядом",
+    "modeAll": "Все",
+    "likes": "лайки",
+    "comments": "комментарии"
   },
   "splash": {
     "tagline": "Планы дня по реальным местам",

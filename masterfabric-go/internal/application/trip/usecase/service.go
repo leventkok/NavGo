@@ -2,7 +2,11 @@ package usecase
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"fmt"
+	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/leventkok/NavGo/internal/application/trip/dto"
@@ -129,6 +133,7 @@ func (s *Service) SaveItinerary(ctx context.Context, userID uuid.UUID, req dto.S
 	it := &trip.Itinerary{
 		UserID:           userID,
 		OrganizationID:   req.OrganizationID,
+		Title:            strings.TrimSpace(req.Title),
 		Prompt:           req.Prompt,
 		Locale:           locale,
 		Area:             req.Area,
@@ -140,11 +145,265 @@ func (s *Service) SaveItinerary(ctx context.Context, userID uuid.UUID, req dto.S
 		GoogleMapsURL:    req.GoogleMapsURL,
 		DistanceMeters:   req.DistanceMeters,
 		DurationSeconds:  req.DurationSeconds,
+		Visibility:       trip.VisibilityPrivate,
+	}
+	if it.Title == "" {
+		it.Title = strings.TrimSpace(req.Prompt)
+	}
+	vis := strings.ToLower(strings.TrimSpace(req.Visibility))
+	if vis == trip.VisibilityPublic {
+		if err := s.publish(it); err != nil {
+			return nil, err
+		}
 	}
 	if err := s.itineraries.Create(ctx, it); err != nil {
 		return nil, err
 	}
 	return it, nil
+}
+
+func (s *Service) UpdateItinerary(ctx context.Context, userID, id uuid.UUID, req dto.UpdateItineraryRequest) (*trip.Itinerary, error) {
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if it.UserID != userID {
+		return nil, domainErr.New(domainErr.ErrForbidden, "itinerary access denied", nil)
+	}
+	if req.Title != nil {
+		it.Title = strings.TrimSpace(*req.Title)
+	}
+	if req.Prompt != nil {
+		it.Prompt = strings.TrimSpace(*req.Prompt)
+	}
+	if req.Locale != nil {
+		it.Locale = *req.Locale
+	}
+	if req.Area != nil {
+		it.Area = *req.Area
+	}
+	if req.DurationLabel != nil {
+		it.DurationLabel = *req.DurationLabel
+	}
+	if req.ClientMeta != nil {
+		it.ClientMeta = req.ClientMeta
+	}
+	if req.OverviewPolyline != nil {
+		it.OverviewPolyline = *req.OverviewPolyline
+	}
+	if req.GoogleMapsURL != nil {
+		it.GoogleMapsURL = *req.GoogleMapsURL
+	}
+	if req.DistanceMeters != nil {
+		it.DistanceMeters = *req.DistanceMeters
+	}
+	if req.DurationSeconds != nil {
+		it.DurationSeconds = *req.DurationSeconds
+	}
+	if req.Stops != nil {
+		if len(req.Stops) == 0 {
+			return nil, domainErr.New(domainErr.ErrValidation, "stops cannot be empty", nil)
+		}
+		ids := make([]string, 0, len(req.Stops))
+		for _, st := range req.Stops {
+			if st.PlaceID == "" {
+				return nil, domainErr.New(domainErr.ErrValidation, "each stop requires place_id", nil)
+			}
+			ids = append(ids, st.PlaceID)
+		}
+		if err := s.ensureGrounded(ctx, ids); err != nil {
+			return nil, err
+		}
+		stops := make([]trip.Stop, 0, len(req.Stops))
+		for i, st := range req.Stops {
+			order := st.Order
+			if order == 0 {
+				order = i + 1
+			}
+			if p, err := s.places.GetByPlaceID(ctx, st.PlaceID); err == nil && p != nil {
+				stops = append(stops, trip.Stop{
+					PlaceID: p.PlaceID, DisplayName: p.DisplayName, FormattedAddress: p.FormattedAddress,
+					Location: p.Location, Order: order, Types: p.Types, GoogleMapsURI: p.GoogleMapsURI,
+				})
+				continue
+			}
+			stops = append(stops, trip.Stop{
+				PlaceID: st.PlaceID, DisplayName: st.DisplayName, FormattedAddress: st.FormattedAddress,
+				Location: st.Location, Order: order, Types: st.Types, GoogleMapsURI: st.GoogleMapsURI,
+			})
+		}
+		it.Stops = stops
+	}
+	if req.Visibility != nil {
+		vis := strings.ToLower(strings.TrimSpace(*req.Visibility))
+		switch vis {
+		case trip.VisibilityPublic:
+			if err := s.publish(it); err != nil {
+				return nil, err
+			}
+		case trip.VisibilityPrivate:
+			it.Visibility = trip.VisibilityPrivate
+			it.ShareSlug = ""
+			it.PublishedAt = nil
+		default:
+			return nil, domainErr.New(domainErr.ErrValidation, "visibility must be private or public", nil)
+		}
+	}
+	if err := s.itineraries.Update(ctx, it); err != nil {
+		return nil, err
+	}
+	return it, nil
+}
+
+func (s *Service) DeleteItinerary(ctx context.Context, userID, id uuid.UUID) error {
+	return s.itineraries.Delete(ctx, id, userID)
+}
+
+func (s *Service) GetItineraryForViewer(ctx context.Context, viewerID, id uuid.UUID) (*trip.Itinerary, error) {
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if it.UserID != viewerID && it.Visibility != trip.VisibilityPublic {
+		return nil, domainErr.New(domainErr.ErrForbidden, "itinerary access denied", nil)
+	}
+	if viewerID != uuid.Nil {
+		it.FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, id)
+		it.LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, id)
+		if it.UserID == viewerID {
+			_ = s.itineraries.TouchOpened(ctx, id, viewerID)
+		}
+	}
+	return it, nil
+}
+
+func (s *Service) GetPublicBySlug(ctx context.Context, slug string, viewerID uuid.UUID) (*trip.Itinerary, error) {
+	it, err := s.itineraries.GetByShareSlug(ctx, slug)
+	if err != nil {
+		return nil, err
+	}
+	if viewerID != uuid.Nil {
+		it.FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, it.ID)
+		it.LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, it.ID)
+	}
+	return it, nil
+}
+
+func (s *Service) ListMyItineraries(ctx context.Context, userID uuid.UUID, tab string, limit, offset int) ([]trip.Itinerary, error) {
+	switch strings.ToLower(strings.TrimSpace(tab)) {
+	case "favorites", "favorited":
+		return s.itineraries.ListFavorites(ctx, userID, limit, offset)
+	case "recent":
+		return s.itineraries.ListRecentOpened(ctx, userID, limit)
+	default:
+		return s.itineraries.ListByUser(ctx, userID, limit, offset)
+	}
+}
+
+func (s *Service) AddFavorite(ctx context.Context, userID, id uuid.UUID) error {
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return err
+	}
+	if it.UserID != userID && it.Visibility != trip.VisibilityPublic {
+		return domainErr.New(domainErr.ErrForbidden, "itinerary access denied", nil)
+	}
+	return s.itineraries.AddFavorite(ctx, userID, id)
+}
+
+func (s *Service) RemoveFavorite(ctx context.Context, userID, id uuid.UUID) error {
+	return s.itineraries.RemoveFavorite(ctx, userID, id)
+}
+
+func (s *Service) AddLike(ctx context.Context, userID, id uuid.UUID) error {
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return err
+	}
+	if it.Visibility != trip.VisibilityPublic {
+		return domainErr.New(domainErr.ErrValidation, "only public itineraries can be liked", nil)
+	}
+	return s.itineraries.AddLike(ctx, userID, id)
+}
+
+func (s *Service) RemoveLike(ctx context.Context, userID, id uuid.UUID) error {
+	return s.itineraries.RemoveLike(ctx, userID, id)
+}
+
+func (s *Service) AddComment(ctx context.Context, userID, id uuid.UUID, body string) (*trip.Comment, error) {
+	body = strings.TrimSpace(body)
+	if body == "" {
+		return nil, domainErr.New(domainErr.ErrValidation, "body is required", nil)
+	}
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if it.Visibility != trip.VisibilityPublic {
+		return nil, domainErr.New(domainErr.ErrValidation, "only public itineraries accept comments", nil)
+	}
+	c := &trip.Comment{ItineraryID: id, UserID: userID, Body: body}
+	if err := s.itineraries.AddComment(ctx, c); err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+func (s *Service) ListComments(ctx context.Context, id uuid.UUID, limit, offset int) ([]trip.Comment, error) {
+	it, err := s.itineraries.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if it.Visibility != trip.VisibilityPublic {
+		return nil, domainErr.New(domainErr.ErrForbidden, "comments are private", nil)
+	}
+	return s.itineraries.ListComments(ctx, id, limit, offset)
+}
+
+func (s *Service) ExploreRoutes(ctx context.Context, viewerID uuid.UUID, req dto.ExploreRoutesRequest) ([]trip.Itinerary, error) {
+	mode := trip.ExploreMode(strings.ToLower(strings.TrimSpace(req.Mode)))
+	switch mode {
+	case trip.ExploreTop, trip.ExploreHot, trip.ExploreForYou, trip.ExploreNearby, trip.ExploreAll:
+	default:
+		mode = trip.ExploreAll
+	}
+	list, err := s.itineraries.ListExplore(ctx, trip.ExploreFilter{
+		Mode: mode, Lat: req.Lat, Lng: req.Lng, RadiusKm: req.RadiusKm,
+		Interests: req.Interests, Tempo: req.Tempo, GroupType: req.GroupType,
+		Limit: req.Limit, Offset: req.Offset,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if viewerID != uuid.Nil {
+		for i := range list {
+			list[i].FavoritedByMe, _ = s.itineraries.IsFavorited(ctx, viewerID, list[i].ID)
+			list[i].LikedByMe, _ = s.itineraries.IsLiked(ctx, viewerID, list[i].ID)
+		}
+	}
+	return list, nil
+}
+
+func (s *Service) publish(it *trip.Itinerary) error {
+	it.Visibility = trip.VisibilityPublic
+	now := time.Now().UTC()
+	it.PublishedAt = &now
+	if it.ShareSlug == "" {
+		slug, err := randomSlug(10)
+		if err != nil {
+			return domainErr.New(domainErr.ErrInternal, "failed to generate share slug", err)
+		}
+		it.ShareSlug = slug
+	}
+	return nil
+}
+
+func randomSlug(n int) (string, error) {
+	b := make([]byte, n)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(b)[:n], nil
 }
 
 func (s *Service) GetItinerary(ctx context.Context, id uuid.UUID) (*trip.Itinerary, error) {

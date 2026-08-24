@@ -2,6 +2,7 @@
   "common": {
     "brand": "NavGo",
     "cancel": "Cancel",
+    "save": "Save",
     "continueAction": "Continue",
     "ok": "OK",
     "retry": "Try again",
@@ -89,6 +90,10 @@
     "quickStart": "Routes for you",
     "quickStartNeedLocation": "Pick a location, then open a route suggestion.",
     "quickStartBody": "Pick a mood, preview the stops, then build your day.",
+    "sectionRecent": "Recently visited",
+    "sectionYours": "Your routes",
+    "sectionCommunity": "Community highlights",
+    "sectionEmpty": "Nothing yet",
     "defaultPlanTitle": "Day plan",
     "routeSummary": "{km} km · ~{mins} min · {provider}",
     "greetingMorning": "Good morning",
@@ -277,41 +282,47 @@
     "logoutConfirmYes": "Yes",
     "logoutConfirmNo": "No"
   },
-  "explore": {
-    "title": "Explore",
-    "subtitle": "Ideas for any city or region. Pick your destination on the Plan tab.",
-    "destinations": {
-      "istanbul": {
-        "name": "Istanbul",
-        "blurb": "Historic peninsula · Bosphorus · coffee"
-      },
-      "cappadocia": {
-        "name": "Cappadocia",
-        "blurb": "Valleys · sunrise · walks"
-      },
-      "rome": {
-        "name": "Rome",
-        "blurb": "Forum · Trastevere · gelato"
-      },
-      "lisbon": {
-        "name": "Lisbon",
-        "blurb": "Alfama · tram · miradouro"
-      },
-      "tokyo": {
-        "name": "Tokyo",
-        "blurb": "Neighborhoods · temples · ramen"
-      },
-      "barcelona": {
-        "name": "Barcelona",
-        "blurb": "Gothic quarter · beach · tapas"
-      }
-    }
-  },
   "trips": {
     "title": "Trips",
-    "subtitle": "Your saved day plans will show up here.",
-    "emptyTitle": "No saved trips yet",
-    "emptyBody": "Create a day on the Plan tab — it will appear here."
+    "subtitle": "Routes you created and favorited.",
+    "emptyTitle": "No routes yet",
+    "emptyBody": "Create a route or favorite a plan.",
+    "tabOwned": "My routes",
+    "tabFavorites": "Favorites",
+    "newRoute": "New route",
+    "titleLabel": "Title",
+    "areaLabel": "Area",
+    "addStopHint": "Search stop…",
+    "detailTitle": "Route",
+    "stops": "Stops",
+    "publicToggle": "Public",
+    "publicHint": "Visible in Explore and shareable.",
+    "privateHint": "Only you can see it.",
+    "publicBadge": "Public",
+    "privateBadge": "Private",
+    "likes": "Likes",
+    "comments": "Comments",
+    "commentHint": "Write a comment…",
+    "linkCopied": "Share link copied",
+    "loadError": "Could not load route",
+    "noArea": "No area",
+    "noPlacesFound": "No places found",
+    "saveToTrips": "Save to Trips",
+    "saved": "Saved to Trips",
+    "favorite": "Favorite",
+    "unfavorite": "Remove favorite"
+  },
+  "explore": {
+    "title": "Explore",
+    "subtitle": "Routes shared by the community.",
+    "empty": "No routes in this mode yet.",
+    "modeTop": "Top",
+    "modeHot": "Hot",
+    "modeForYou": "For you",
+    "modeNearby": "Nearby",
+    "modeAll": "All",
+    "likes": "likes",
+    "comments": "comments"
   },
   "splash": {
     "tagline": "Grounded day plans",

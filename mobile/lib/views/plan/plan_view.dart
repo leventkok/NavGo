@@ -8,6 +8,8 @@ import 'package:navgo_mobile/core/extensions/core_extensions.dart';
 import 'package:navgo_mobile/core/themes/app_colors.dart';
 import 'package:navgo_mobile/core/utils/maps_launcher.dart';
 import 'package:navgo_mobile/core/widgets/manual_area_dialog.dart';
+import 'package:navgo_mobile/core/models/itinerary_model.dart';
+import 'package:navgo_mobile/data/itinerary_service.dart';
 import 'package:navgo_mobile/data/location_service.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
 import 'package:navgo_mobile/i18n/strings.g.dart';
@@ -52,13 +54,42 @@ class _PlanViewContentState extends State<_PlanViewContent>
   var _loadingSuggestions = false;
   List<PlanSuggestion> _homeSuggestions = const [];
   String _suggestionsForArea = '';
+  final _itineraryService = ItineraryService();
+  List<ItineraryModel> _recentRoutes = const [];
+  List<ItineraryModel> _ownedRoutes = const [];
+  List<ItineraryModel> _communityRoutes = const [];
+  String? _savedItineraryId;
+  var _savingItinerary = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_refreshLocationOnOpen());
+      unawaited(_loadLibrarySections());
     });
+  }
+
+  Future<void> _loadLibrarySections() async {
+    try {
+      final recent = await _itineraryService.list(tab: 'recent', limit: 8);
+      final owned = await _itineraryService.list(tab: 'owned', limit: 8);
+      final community = await _itineraryService.explore(
+        mode: 'top',
+        interests: widget.session.interests,
+        tempo: widget.session.tempo,
+        groupType: widget.session.groupType,
+        limit: 8,
+      );
+      if (!mounted) return;
+      setState(() {
+        _recentRoutes = recent;
+        _ownedRoutes = owned;
+        _communityRoutes = community;
+      });
+    } catch (_) {
+      // Home sections are best-effort.
+    }
   }
 
   Future<void> _refreshLocationOnOpen() async {
@@ -105,13 +136,15 @@ class _PlanViewContentState extends State<_PlanViewContent>
       );
       if (!mounted) return;
       setState(() {
-        _homeSuggestions = cards ?? const [];
+        // LLM may return 200 with [] (bad JSON / filtered); keep mood cards so home isn't empty.
+        _homeSuggestions =
+            (cards != null && cards.isNotEmpty) ? cards : fallbackSuggestionsFor(context.t);
         _loadingSuggestions = false;
       });
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _homeSuggestions = const [];
+        _homeSuggestions = fallbackSuggestionsFor(context.t);
         _loadingSuggestions = false;
       });
     }
@@ -231,11 +264,85 @@ class _PlanViewContentState extends State<_PlanViewContent>
             },
           ),
         ),
+        ..._homeItinerarySection(
+          context,
+          title: t.plan.sectionRecent,
+          items: _recentRoutes,
+        ),
+        ..._homeItinerarySection(
+          context,
+          title: t.plan.sectionYours,
+          items: _ownedRoutes,
+        ),
+        ..._homeItinerarySection(
+          context,
+          title: t.plan.sectionCommunity,
+          items: _communityRoutes,
+        ),
         const SizedBox(height: 24),
         tipBanner(context),
         const SizedBox(height: 12),
       ],
     );
+  }
+
+  List<Widget> _homeItinerarySection(
+    BuildContext context, {
+    required String title,
+    required List<ItineraryModel> items,
+  }) {
+    final t = context.t;
+    return [
+      const SizedBox(height: 28),
+      Text(title, style: context.textTheme.titleLarge),
+      const SizedBox(height: 10),
+      if (items.isEmpty)
+        Text(t.plan.sectionEmpty, style: context.textTheme.bodyMedium)
+      else
+        SizedBox(
+          height: 112,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, i) {
+              final it = items[i];
+              return InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => context.push('${NavGoRoutes.trips}/detail/${it.id}'),
+                child: Container(
+                  width: 200,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        it.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.titleSmall,
+                      ),
+                      const Spacer(),
+                      Text(
+                        it.area.isEmpty ? t.trips.noArea : it.area,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.bodySmall?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+    ];
   }
 
   Future<String?> _resolveOrPromptArea() async {
@@ -412,8 +519,42 @@ class _PlanViewContentState extends State<_PlanViewContent>
               );
             },
             onOpenMaps: () => openMapsUrl(route.googleMapsUrl),
-            onReset: () =>
-                context.read<PlannerViewModel>().add(PlannerResetEvent()),
+            onReset: () {
+              setState(() => _savedItineraryId = null);
+              context.read<PlannerViewModel>().add(PlannerResetEvent());
+            },
+            saving: _savingItinerary,
+            saved: _savedItineraryId != null,
+            onSaveToTrips: () async {
+              if (_savingItinerary || _savedItineraryId != null) return;
+              setState(() => _savingItinerary = true);
+              try {
+                final saved = await _itineraryService.save(
+                  title: title,
+                  prompt: state.query.isEmpty ? title : state.query,
+                  area: state.area.isEmpty ? _area : state.area,
+                  stops: state.stops,
+                  route: route,
+                );
+                if (!mounted) return;
+                setState(() {
+                  _savedItineraryId = saved.id;
+                  _savingItinerary = false;
+                });
+                await _itineraryService.setFavorite(saved.id, favorited: true);
+                await _loadLibrarySections();
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(context.t.trips.saved)),
+                );
+              } catch (e) {
+                if (!mounted) return;
+                setState(() => _savingItinerary = false);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('$e')),
+                );
+              }
+            },
           ),
         ],
       ),

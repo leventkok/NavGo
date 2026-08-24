@@ -46,8 +46,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$routeMap$en routeMap = _Translations$routeMap$en._(_root);
 	@override late final _Translations$location$en location = _Translations$location$en._(_root);
 	@override late final _Translations$profile$en profile = _Translations$profile$en._(_root);
-	@override late final _Translations$explore$en explore = _Translations$explore$en._(_root);
 	@override late final _Translations$trips$en trips = _Translations$trips$en._(_root);
+	@override late final _Translations$explore$en explore = _Translations$explore$en._(_root);
 	@override late final _Translations$splash$en splash = _Translations$splash$en._(_root);
 	@override late final _Translations$auth$en auth = _Translations$auth$en._(_root);
 }
@@ -61,6 +61,7 @@ class _Translations$common$en extends Translations$common$tr {
 	// Translations
 	@override String get brand => 'NavGo';
 	@override String get cancel => 'Cancel';
+	@override String get save => 'Save';
 	@override String get continueAction => 'Continue';
 	@override String get ok => 'OK';
 	@override String get retry => 'Try again';
@@ -117,6 +118,10 @@ class _Translations$plan$en extends Translations$plan$tr {
 	@override String get quickStart => 'Routes for you';
 	@override String get quickStartNeedLocation => 'Pick a location, then open a route suggestion.';
 	@override String get quickStartBody => 'Pick a mood, preview the stops, then build your day.';
+	@override String get sectionRecent => 'Recently visited';
+	@override String get sectionYours => 'Your routes';
+	@override String get sectionCommunity => 'Community highlights';
+	@override String get sectionEmpty => 'Nothing yet';
 	@override String get defaultPlanTitle => 'Day plan';
 	@override String routeSummary({required Object km, required Object mins, required Object provider}) => '${km} km · ~${mins} min · ${provider}';
 	@override String get greetingMorning => 'Good morning';
@@ -238,18 +243,6 @@ class _Translations$profile$en extends Translations$profile$tr {
 	@override String get logoutConfirmNo => 'No';
 }
 
-// Path: explore
-class _Translations$explore$en extends Translations$explore$tr {
-	_Translations$explore$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Explore';
-	@override String get subtitle => 'Ideas for any city or region. Pick your destination on the Plan tab.';
-	@override late final _Translations$explore$destinations$en destinations = _Translations$explore$destinations$en._(_root);
-}
-
 // Path: trips
 class _Translations$trips$en extends Translations$trips$tr {
 	_Translations$trips$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -258,9 +251,52 @@ class _Translations$trips$en extends Translations$trips$tr {
 
 	// Translations
 	@override String get title => 'Trips';
-	@override String get subtitle => 'Your saved day plans will show up here.';
-	@override String get emptyTitle => 'No saved trips yet';
-	@override String get emptyBody => 'Create a day on the Plan tab — it will appear here.';
+	@override String get subtitle => 'Routes you created and favorited.';
+	@override String get emptyTitle => 'No routes yet';
+	@override String get emptyBody => 'Create a route or favorite a plan.';
+	@override String get tabOwned => 'My routes';
+	@override String get tabFavorites => 'Favorites';
+	@override String get newRoute => 'New route';
+	@override String get titleLabel => 'Title';
+	@override String get areaLabel => 'Area';
+	@override String get addStopHint => 'Search stop…';
+	@override String get detailTitle => 'Route';
+	@override String get stops => 'Stops';
+	@override String get publicToggle => 'Public';
+	@override String get publicHint => 'Visible in Explore and shareable.';
+	@override String get privateHint => 'Only you can see it.';
+	@override String get publicBadge => 'Public';
+	@override String get privateBadge => 'Private';
+	@override String get likes => 'Likes';
+	@override String get comments => 'Comments';
+	@override String get commentHint => 'Write a comment…';
+	@override String get linkCopied => 'Share link copied';
+	@override String get loadError => 'Could not load route';
+	@override String get noArea => 'No area';
+	@override String get noPlacesFound => 'No places found';
+	@override String get saveToTrips => 'Save to Trips';
+	@override String get saved => 'Saved to Trips';
+	@override String get favorite => 'Favorite';
+	@override String get unfavorite => 'Remove favorite';
+}
+
+// Path: explore
+class _Translations$explore$en extends Translations$explore$tr {
+	_Translations$explore$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Explore';
+	@override String get subtitle => 'Routes shared by the community.';
+	@override String get empty => 'No routes in this mode yet.';
+	@override String get modeTop => 'Top';
+	@override String get modeHot => 'Hot';
+	@override String get modeForYou => 'For you';
+	@override String get modeNearby => 'Nearby';
+	@override String get modeAll => 'All';
+	@override String get likes => 'likes';
+	@override String get comments => 'comments';
 }
 
 // Path: splash
@@ -549,21 +585,6 @@ class _Translations$location$manualEntry$en extends Translations$location$manual
 	@override String get fallback => 'Couldn’t resolve location. Type a city or district to continue.';
 }
 
-// Path: explore.destinations
-class _Translations$explore$destinations$en extends Translations$explore$destinations$tr {
-	_Translations$explore$destinations$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$explore$destinations$istanbul$en istanbul = _Translations$explore$destinations$istanbul$en._(_root);
-	@override late final _Translations$explore$destinations$cappadocia$en cappadocia = _Translations$explore$destinations$cappadocia$en._(_root);
-	@override late final _Translations$explore$destinations$rome$en rome = _Translations$explore$destinations$rome$en._(_root);
-	@override late final _Translations$explore$destinations$lisbon$en lisbon = _Translations$explore$destinations$lisbon$en._(_root);
-	@override late final _Translations$explore$destinations$tokyo$en tokyo = _Translations$explore$destinations$tokyo$en._(_root);
-	@override late final _Translations$explore$destinations$barcelona$en barcelona = _Translations$explore$destinations$barcelona$en._(_root);
-}
-
 // Path: plan.chat.thinking
 class _Translations$plan$chat$thinking$en extends Translations$plan$chat$thinking$tr {
 	_Translations$plan$chat$thinking$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -677,72 +698,6 @@ class _Translations$plan$routelistFallback$food$en extends Translations$plan$rou
 	@override String get subtitle => 'Local shops, markets, street food';
 }
 
-// Path: explore.destinations.istanbul
-class _Translations$explore$destinations$istanbul$en extends Translations$explore$destinations$istanbul$tr {
-	_Translations$explore$destinations$istanbul$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Istanbul';
-	@override String get blurb => 'Historic peninsula · Bosphorus · coffee';
-}
-
-// Path: explore.destinations.cappadocia
-class _Translations$explore$destinations$cappadocia$en extends Translations$explore$destinations$cappadocia$tr {
-	_Translations$explore$destinations$cappadocia$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Cappadocia';
-	@override String get blurb => 'Valleys · sunrise · walks';
-}
-
-// Path: explore.destinations.rome
-class _Translations$explore$destinations$rome$en extends Translations$explore$destinations$rome$tr {
-	_Translations$explore$destinations$rome$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Rome';
-	@override String get blurb => 'Forum · Trastevere · gelato';
-}
-
-// Path: explore.destinations.lisbon
-class _Translations$explore$destinations$lisbon$en extends Translations$explore$destinations$lisbon$tr {
-	_Translations$explore$destinations$lisbon$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Lisbon';
-	@override String get blurb => 'Alfama · tram · miradouro';
-}
-
-// Path: explore.destinations.tokyo
-class _Translations$explore$destinations$tokyo$en extends Translations$explore$destinations$tokyo$tr {
-	_Translations$explore$destinations$tokyo$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Tokyo';
-	@override String get blurb => 'Neighborhoods · temples · ramen';
-}
-
-// Path: explore.destinations.barcelona
-class _Translations$explore$destinations$barcelona$en extends Translations$explore$destinations$barcelona$tr {
-	_Translations$explore$destinations$barcelona$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get name => 'Barcelona';
-	@override String get blurb => 'Gothic quarter · beach · tapas';
-}
-
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -753,6 +708,7 @@ extension on TranslationsEn {
 		return switch (path) {
 			'common.brand' => 'NavGo',
 			'common.cancel' => 'Cancel',
+			'common.save' => 'Save',
 			'common.continueAction' => 'Continue',
 			'common.ok' => 'OK',
 			'common.retry' => 'Try again',
@@ -814,6 +770,10 @@ extension on TranslationsEn {
 			'plan.quickStart' => 'Routes for you',
 			'plan.quickStartNeedLocation' => 'Pick a location, then open a route suggestion.',
 			'plan.quickStartBody' => 'Pick a mood, preview the stops, then build your day.',
+			'plan.sectionRecent' => 'Recently visited',
+			'plan.sectionYours' => 'Your routes',
+			'plan.sectionCommunity' => 'Community highlights',
+			'plan.sectionEmpty' => 'Nothing yet',
 			'plan.defaultPlanTitle' => 'Day plan',
 			'plan.routeSummary' => ({required Object km, required Object mins, required Object provider}) => '${km} km · ~${mins} min · ${provider}',
 			'plan.greetingMorning' => 'Good morning',
@@ -961,24 +921,44 @@ extension on TranslationsEn {
 			'profile.logoutConfirmTitle' => 'Do you want to sign out?',
 			'profile.logoutConfirmYes' => 'Yes',
 			'profile.logoutConfirmNo' => 'No',
-			'explore.title' => 'Explore',
-			'explore.subtitle' => 'Ideas for any city or region. Pick your destination on the Plan tab.',
-			'explore.destinations.istanbul.name' => 'Istanbul',
-			'explore.destinations.istanbul.blurb' => 'Historic peninsula · Bosphorus · coffee',
-			'explore.destinations.cappadocia.name' => 'Cappadocia',
-			'explore.destinations.cappadocia.blurb' => 'Valleys · sunrise · walks',
-			'explore.destinations.rome.name' => 'Rome',
-			'explore.destinations.rome.blurb' => 'Forum · Trastevere · gelato',
-			'explore.destinations.lisbon.name' => 'Lisbon',
-			'explore.destinations.lisbon.blurb' => 'Alfama · tram · miradouro',
-			'explore.destinations.tokyo.name' => 'Tokyo',
-			'explore.destinations.tokyo.blurb' => 'Neighborhoods · temples · ramen',
-			'explore.destinations.barcelona.name' => 'Barcelona',
-			'explore.destinations.barcelona.blurb' => 'Gothic quarter · beach · tapas',
 			'trips.title' => 'Trips',
-			'trips.subtitle' => 'Your saved day plans will show up here.',
-			'trips.emptyTitle' => 'No saved trips yet',
-			'trips.emptyBody' => 'Create a day on the Plan tab — it will appear here.',
+			'trips.subtitle' => 'Routes you created and favorited.',
+			'trips.emptyTitle' => 'No routes yet',
+			'trips.emptyBody' => 'Create a route or favorite a plan.',
+			'trips.tabOwned' => 'My routes',
+			'trips.tabFavorites' => 'Favorites',
+			'trips.newRoute' => 'New route',
+			'trips.titleLabel' => 'Title',
+			'trips.areaLabel' => 'Area',
+			'trips.addStopHint' => 'Search stop…',
+			'trips.detailTitle' => 'Route',
+			'trips.stops' => 'Stops',
+			'trips.publicToggle' => 'Public',
+			'trips.publicHint' => 'Visible in Explore and shareable.',
+			'trips.privateHint' => 'Only you can see it.',
+			'trips.publicBadge' => 'Public',
+			'trips.privateBadge' => 'Private',
+			'trips.likes' => 'Likes',
+			'trips.comments' => 'Comments',
+			'trips.commentHint' => 'Write a comment…',
+			'trips.linkCopied' => 'Share link copied',
+			'trips.loadError' => 'Could not load route',
+			'trips.noArea' => 'No area',
+			'trips.noPlacesFound' => 'No places found',
+			'trips.saveToTrips' => 'Save to Trips',
+			'trips.saved' => 'Saved to Trips',
+			'trips.favorite' => 'Favorite',
+			'trips.unfavorite' => 'Remove favorite',
+			'explore.title' => 'Explore',
+			'explore.subtitle' => 'Routes shared by the community.',
+			'explore.empty' => 'No routes in this mode yet.',
+			'explore.modeTop' => 'Top',
+			'explore.modeHot' => 'Hot',
+			'explore.modeForYou' => 'For you',
+			'explore.modeNearby' => 'Nearby',
+			'explore.modeAll' => 'All',
+			'explore.likes' => 'likes',
+			'explore.comments' => 'comments',
 			'splash.tagline' => 'Grounded day plans',
 			'splash.continueAction' => 'Continue',
 			'auth.tabLogin' => 'Sign in',
