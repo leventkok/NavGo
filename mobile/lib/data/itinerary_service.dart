@@ -18,7 +18,9 @@ class ItineraryService {
                 headers: {'Content-Type': 'application/json'},
               ),
             ),
-        _auth = auth ?? AuthService(baseUrl: baseUrl);
+        _auth = auth ?? AuthService(baseUrl: baseUrl) {
+    AuthService.attachUnauthorizedInterceptor(_dio);
+  }
 
   final Dio _dio;
   final AuthService _auth;

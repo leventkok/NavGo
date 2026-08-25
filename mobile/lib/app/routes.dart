@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:navgo_mobile/data/auth_session.dart';
 import 'package:navgo_mobile/data/auth_token_store.dart';
 import 'package:navgo_mobile/data/session_repository.dart';
 import 'package:navgo_mobile/views/auth/auth_view.dart';
@@ -26,6 +27,7 @@ class NavGoRoutes {
   static GoRouter createRouter(SessionRepository session) {
     return GoRouter(
       initialLocation: splash,
+      refreshListenable: AuthSession.changes,
       redirect: (context, state) async {
         final loc = state.matchedLocation;
         if (loc == splash) return null;

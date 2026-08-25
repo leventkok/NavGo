@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:navgo_mobile/core/constants/api_constants.dart';
+import 'package:navgo_mobile/data/auth_session.dart';
 import 'package:navgo_mobile/data/auth_token_store.dart';
 
 /// Handshake → login/register → bind. No silent demo accounts.
@@ -17,6 +18,33 @@ class AuthService {
             );
 
   final Dio _dio;
+
+  /// Clears local session and notifies the router (e.g. after API 401).
+  static Future<void> invalidateSession() async {
+    await AuthTokenStore.clear();
+    AuthSession.notifyChanged();
+  }
+
+  /// Attaches a Dio interceptor that invalidates the session on 401.
+  static void attachUnauthorizedInterceptor(Dio dio) {
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onError: (err, handler) async {
+          if (err.response?.statusCode == 401) {
+            await invalidateSession();
+          }
+          handler.next(err);
+        },
+      ),
+    );
+  }
+
+  static bool isUnauthorized(Object error) {
+    if (error is DioException && error.response?.statusCode == 401) {
+      return true;
+    }
+    return false;
+  }
 
   Future<bool> hasSession() async {
     final token = await AuthTokenStore.readToken();
@@ -41,6 +69,7 @@ class AuthService {
       password: password,
       registerIfNeeded: false,
     );
+    AuthSession.notifyChanged();
   }
 
   Future<void> register({
@@ -56,9 +85,13 @@ class AuthService {
       lastName: lastName.trim(),
       registerIfNeeded: true,
     );
+    AuthSession.notifyChanged();
   }
 
-  Future<void> logout() => AuthTokenStore.clear();
+  Future<void> logout() async {
+    await AuthTokenStore.clear();
+    AuthSession.notifyChanged();
+  }
 
   /// Updates password for the signed-in user (`POST /api/v1/me/password`).
   Future<void> changePassword({
